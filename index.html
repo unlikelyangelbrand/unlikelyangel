@@ -109,7 +109,7 @@
       align-items: center;
       z-index: 150000;
       opacity: 1;
-      transition: opacity 0.8s ease;
+      transition: opacity 1.2s ease;
     }
 
     .intro-gif-container.fade-out {
@@ -761,7 +761,7 @@
     });
 
     // PLAY-ONCE INTRO OVERLAY
-    const INTRO_DURATION_MS = 3500; // Change to match your GIF's exact length in ms
+    const INTRO_DURATION_MS = 6000; // Set to match your GIF's duration in milliseconds
     const introOverlay = document.getElementById('intro-overlay');
     const introGifImg = document.getElementById('intro-gif-img');
 
@@ -771,7 +771,11 @@
       document.body.style.overflow = '';
       setTimeout(() => {
         introOverlay.remove();
-      }, 850);
+      }, 1250);
+    }
+
+    function startIntroTimer() {
+      setTimeout(dismissIntro, INTRO_DURATION_MS);
     }
 
     if (introOverlay) {
@@ -780,10 +784,12 @@
       } else {
         document.body.style.overflow = 'hidden';
         if (introGifImg) {
+          introGifImg.addEventListener('load', startIntroTimer, { once: true });
           const baseSrc = introGifImg.getAttribute('src').split('?')[0];
           introGifImg.src = baseSrc + '?t=' + Date.now();
+        } else {
+          startIntroTimer();
         }
-        setTimeout(dismissIntro, INTRO_DURATION_MS);
       }
     }
   </script>
