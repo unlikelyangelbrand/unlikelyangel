@@ -97,40 +97,33 @@
       }
     }
 
-    /* RESPONSIVE INTRO GIF CONTAINER */
+    /* FULL-SCREEN PLAY-ONCE INTRO OVERLAY */
     .intro-gif-container {
-        position: relative;
-        width: 100vw;
-        height: calc(100vh - 65px); 
-        overflow: hidden;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        background: #000;
-        z-index: 100;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      background: #050505;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 150000;
+      opacity: 1;
+      transition: opacity 0.8s ease;
+    }
+
+    .intro-gif-container.fade-out {
+      opacity: 0;
+      pointer-events: none;
     }
 
     .intro-gif {
-        width: 100%;
-        height: 100%;
-        pointer-events: none;
-    }
-
-    .scroll-indicator {
-        position: absolute;
-        bottom: 40px;
-        font-size: 0.8rem;
-        letter-spacing: 4px;
-        color: var(--white);
-        opacity: 0.5;
-        animation: pulse 2s infinite;
-        z-index: 105;
-    }
-
-    @keyframes pulse {
-        0% { opacity: 0.2; }
-        50% { opacity: 0.7; }
-        100% { opacity: 0.2; }
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      pointer-events: none;
     }
 
     .hero { min-height: 90vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.4)), url('hero.jpg'); background-size: cover; background-position: center; background-attachment: fixed; padding: 0 20px; }
@@ -385,26 +378,6 @@
     .social-links a { color: var(--white); text-decoration: none; margin: 0 15px; font-size: 0.8rem; letter-spacing: 3px; opacity: 0.6; transition: 0.3s; }
     .copyright { margin-top: 40px; opacity: 0.3; font-size: 0.7rem; letter-spacing: 2px; }
 
-    @media (min-width: 1025px) {
-        .intro-gif-container {
-            width: 100vw; 
-            height: 70vh; 
-            margin: 0; 
-            border: none;
-            background: transparent; 
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-        .intro-gif {
-            width: auto;             
-            height: 100%;
-            max-width: 100%;
-            object-fit: contain; 
-            object-position: center center;
-        }
-    }
-
     @media (max-width: 768px) { 
       .founder-section, .movement-content { flex-direction: column; text-align: center; gap: 40px;} 
       .products { grid-template-columns: repeat(2, 1fr); gap: 15px; }
@@ -443,9 +416,8 @@
     <a href="#faq">FAQs</a>
   </nav>
 
-  <div class="intro-gif-container">
-      <img src="IMG_7665.gif" alt="Unlikely Angel Intro Texture" class="intro-gif">
-      <div class="scroll-indicator">SCROLL TO ENTER</div>
+  <div class="intro-gif-container" id="intro-overlay">
+    <img src="IMG_7665.gif" alt="Unlikely Angel Intro" class="intro-gif" id="intro-gif-img">
   </div>
 
   <section class="hero">
@@ -787,6 +759,33 @@
         gameActive = true;
         moveHalo();
     });
+
+    // PLAY-ONCE INTRO OVERLAY
+    const INTRO_DURATION_MS = 3500; // Change to match your GIF's exact length in ms
+    const introOverlay = document.getElementById('intro-overlay');
+    const introGifImg = document.getElementById('intro-gif-img');
+
+    function dismissIntro() {
+      if (!introOverlay || introOverlay.classList.contains('fade-out')) return;
+      introOverlay.classList.add('fade-out');
+      document.body.style.overflow = '';
+      setTimeout(() => {
+        introOverlay.remove();
+      }, 850);
+    }
+
+    if (introOverlay) {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        introOverlay.remove();
+      } else {
+        document.body.style.overflow = 'hidden';
+        if (introGifImg) {
+          const baseSrc = introGifImg.getAttribute('src').split('?')[0];
+          introGifImg.src = baseSrc + '?t=' + Date.now();
+        }
+        setTimeout(dismissIntro, INTRO_DURATION_MS);
+      }
+    }
   </script>
 </body>
 </html>
