@@ -110,17 +110,28 @@
       }
     }
 
-    /* TOP RECAP CARD MATCHING POSTER HIERARCHY */
+    /* TOP COMBINED RECAP SECTION WITH POSTER */
     .top-recap-banner {
-      max-width: 920px;
-      margin: 35px auto 25px auto;
-      padding: 45px 25px;
+      max-width: 960px;
+      margin: 35px auto 30px auto;
+      padding: 45px 28px;
       background: rgba(5, 5, 5, 0.88);
       border: 1px solid var(--white);
       box-shadow: 16px 16px 0px rgba(0,0,0,0.9);
       text-align: center;
       position: relative;
       z-index: 100;
+    }
+    .recap-poster-wrap {
+      max-width: 680px;
+      margin: 0 auto 30px auto;
+    }
+    .recap-poster-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.85);
     }
     .recap-presenter {
       font-size: 0.8rem;
@@ -141,11 +152,18 @@
       font-size: 0.9rem;
       letter-spacing: 3px;
       text-transform: uppercase;
-      margin-bottom: 25px;
+      margin-bottom: 24px;
       opacity: 0.95;
     }
+    .recap-intro {
+      max-width: 760px;
+      margin: 0 auto 24px auto;
+      font-size: 1rem;
+      opacity: 0.9;
+      line-height: 1.7;
+    }
     .recap-hero-stat {
-      margin: 10px auto 25px auto;
+      margin: 10px auto 24px auto;
       padding-bottom: 22px;
       border-bottom: 1px solid rgba(255,255,255,0.18);
       max-width: 720px;
@@ -215,25 +233,28 @@
       letter-spacing: 3px;
       text-transform: uppercase;
       opacity: 0.85;
-      margin-bottom: 25px;
+      margin-bottom: 28px;
     }
 
-    /* POSTER BANNER */
-    .hero-poster-container {
-      max-width: 800px;
-      margin: 20px auto 20px auto;
-      padding: 0 20px;
-      text-align: center;
-      position: relative;
-      z-index: 100;
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin: 28px 0 32px 0;
+      text-align: left;
     }
-    .hero-poster-container img {
-      width: 100%;
-      height: auto;
-      border: 1px solid var(--white);
-      box-shadow: 0px 10px 30px rgba(0,0,0,0.8);
-      display: block;
-      margin: 0 auto;
+    .pillar-box {
+      border: 1px dashed rgba(255,255,255,0.3);
+      padding: 20px;
+      background: rgba(255,255,255,0.02);
+    }
+    .pillar-box h4 {
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 0;
+      margin-bottom: 8px;
+      color: var(--gold);
+      font-size: 1rem;
     }
 
     .hero-outreach {
@@ -292,38 +313,6 @@
       width: 100%;
       height: 100%;
       border: 0;
-    }
-
-    .aau-experience-card {
-      max-width: 1000px;
-      margin: 0 auto 80px auto;
-      padding: 60px 30px;
-      background: rgba(0,0,0,0.4);
-      border: 1px solid var(--white);
-      box-shadow: 20px 20px 0px rgba(0,0,0,0.9);
-      text-align: center;
-      position: relative;
-      z-index: 100;
-    }
-
-    .pillars-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 30px;
-      margin: 40px 0;
-      text-align: left;
-    }
-    .pillar-box {
-      border: 1px dashed rgba(255,255,255,0.3);
-      padding: 25px;
-      background: rgba(255,255,255,0.02);
-    }
-    .pillar-box h4 {
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-top: 0;
-      color: var(--gold);
-      font-size: 1.1rem;
     }
 
     /* ANGELS AMONG US MERCH SECTION STYLING */
@@ -469,7 +458,6 @@
       .product-card { padding: 12px; }
       #custom-cursor { display: none; } 
       html { cursor: auto; }
-      .aau-experience-card { padding: 30px 15px; }
       .recap-split-col:first-child {
         border-right: none;
         border-bottom: 1px solid rgba(245, 196, 0, 0.45);
@@ -495,11 +483,15 @@
     <a href="mailto:outreach@unlikelyangelbrand.com">Contact</a>
   </nav>
 
-  <!-- RECAP AT THE TOP OF THE PAGE -->
+  <!-- TOP COMBINED ANGELS AMONG US RECAP SECTION -->
   <section class="top-recap-banner" aria-label="Angels Among Us Recap">
     <div class="recap-presenter">Unlikely Angel Brand Presents</div>
     <h2 class="recap-main-title">Angels Among Us</h2>
     <div class="recap-subtitle">A Community Wellness Experience</div>
+
+    <div class="recap-poster-wrap">
+      <img src="Angels-Among-Us-Poster.png" alt="Angels Among Us Poster">
+    </div>
 
     <div class="recap-hero-stat">
       <div class="recap-big-number">265</div>
@@ -518,6 +510,25 @@
       </div>
     </div>
 
+    <p class="recap-intro">
+      On December 19, 2026, <strong>Angels Among Us</strong> brought a block-party-style wellness gathering to San Julian Park—serving 265 unhoused neighbors (77% above our 150-person goal) across three core pillars:
+    </p>
+
+    <div class="pillars-grid">
+      <div class="pillar-box">
+        <h4>1. Body</h4>
+        <p style="font-size: 0.9rem; opacity: 0.8; margin: 0;">253 meals, 248 care packages, water, seasonal essentials, and clean apparel.</p>
+      </div>
+      <div class="pillar-box">
+        <h4>2. Mind & Dignity</h4>
+        <p style="font-size: 0.9rem; opacity: 0.8; margin: 0;">On-site wellness, grooming, and care that treats every guest with respect.</p>
+      </div>
+      <div class="pillar-box">
+        <h4>3. Spirit</h4>
+        <p style="font-size: 0.9rem; opacity: 0.8; margin: 0;">Community connection, support, and genuine presence in Skid Row.</p>
+      </div>
+    </div>
+
     <div class="recap-thank-you">Thank you for showing up for our community.</div>
     <div class="recap-footer-meta">December 19, 2026 &bull; Skid Row, Los Angeles (San Julian Park)</div>
 
@@ -526,11 +537,6 @@
       <a class="btn" href="https://gofund.me/e01de7e1e" target="_blank" style="padding: 14px 28px; font-size: 0.85rem;">Support Ongoing Outreach</a>
     </div>
   </section>
-
-  <!-- POSTER DISPLAY -->
-  <div class="hero-poster-container">
-    <img src="Angels-Among-Us-Poster.png" alt="Angels Among Us Poster">
-  </div>
 
   <header class="hero-outreach">
     <h1>Human Connection First</h1>
@@ -554,37 +560,7 @@
     </div>
   </section>
 
-  <!-- 1. ANGELS AMONG US EXPERIENCE SECTION -->
-  <section class="aau-experience-card">
-    <h2 style="letter-spacing: 6px; text-transform: uppercase; margin-bottom: 10px; font-size: 2.2rem;">Angels Among Us</h2>
-    <div style="font-size: 0.95rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 30px;">Community Wellness Recap &bull; Dec 19, 2026 &bull; San Julian Park</div>
-    
-    <p style="max-width: 800px; margin: 0 auto 30px auto; font-size: 1.1rem; opacity: 0.9; line-height: 1.8;">
-      On December 19, 2026, <strong>Angels Among Us</strong> brought a block-party-style wellness gathering to San Julian Park—serving 265 unhoused neighbors (77% above our 150-person goal) across three core pillars:
-    </p>
-
-    <div class="pillars-grid">
-      <div class="pillar-box">
-        <h4>1. Body</h4>
-        <p style="font-size: 0.9rem; opacity: 0.8;">253 meals, 248 care packages, water, seasonal essentials, and clean apparel.</p>
-      </div>
-      <div class="pillar-box">
-        <h4>2. Mind & Dignity</h4>
-        <p style="font-size: 0.9rem; opacity: 0.8;">On-site wellness, grooming, and care that treats every guest with respect.</p>
-      </div>
-      <div class="pillar-box">
-        <h4>3. Spirit</h4>
-        <p style="font-size: 0.9rem; opacity: 0.8;">Community connection, support, and genuine presence in Skid Row.</p>
-      </div>
-    </div>
-
-    <div style="margin-top: 40px; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
-      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeqKFv8IM120MVBzkN7gejEChx1Q4Hv1Bb2xoBsmWTH0gxKow/viewform" target="_blank" style="border-color: var(--gold); color: var(--gold); padding: 16px 36px;">Volunteer for Future Outreach</a>
-      <a class="btn" href="https://gofund.me/e01de7e1e" target="_blank" style="padding: 16px 36px;">Support Future Outreach</a>
-    </div>
-  </section>
-
-  <!-- 2. SUPPORT ANGELS AMONG US MERCH SECTION -->
+  <!-- SUPPORT ANGELS AMONG US MERCH SECTION -->
   <section class="aau-merch-section">
     <h2>Support Angels Among Us</h2>
     <div class="subheading">50% of the proceeds from every piece in the Angels Among Us collection go directly toward our outreach efforts across Los Angeles County.</div>
@@ -638,7 +614,7 @@
     </div>
   </section>
 
-  <!-- 3. PAST VENICE BEACH & LA OUTREACH EFFORTS -->
+  <!-- PAST VENICE BEACH & LA OUTREACH EFFORTS -->
   <section class="outreach-section">
     <div class="image-box">
       <img src="outreach.JPG" alt="Unlikely Angel Venice Beach Outreach">
