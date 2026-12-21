@@ -20,6 +20,7 @@
       --white: #f5f5f5; 
       --gray: #333; 
       --black: #050505; 
+      --gold: #f5c400;
       --cursor-size: 20px;
     }
     html { scroll-behavior: smooth; cursor: none; } 
@@ -94,7 +95,7 @@
 
     /* GLOWING ANGELS AMONG US MENU LINK */
     nav a.aau-glow-link {
-      color: gold !important;
+      color: var(--gold) !important;
       opacity: 1 !important;
       font-weight: bold;
       animation: aau-glow 2s infinite alternate ease-in-out;
@@ -102,42 +103,17 @@
 
     @keyframes aau-glow {
       0% {
-        text-shadow: 0 0 4px rgba(255, 215, 0, 0.4), 0 0 8px rgba(255, 215, 0, 0.2);
+        text-shadow: 0 0 4px rgba(245, 196, 0, 0.4), 0 0 8px rgba(245, 196, 0, 0.2);
       }
       100% {
-        text-shadow: 0 0 12px rgba(255, 215, 0, 0.9), 0 0 22px rgba(255, 215, 0, 0.6), 0 0 30px rgba(255, 215, 0, 0.4);
+        text-shadow: 0 0 12px rgba(245, 196, 0, 0.9), 0 0 22px rgba(245, 196, 0, 0.6), 0 0 30px rgba(245, 196, 0, 0.4);
       }
-    }
-
-    /* RECAP BANNER STYLING */
-    .countdown-container {
-      max-width: 800px;
-      margin: 40px auto 10px auto;
-      padding: 20px;
-      text-align: center;
-      background: rgba(0, 0, 0, 0.6);
-      border: 1px dashed rgba(255, 255, 255, 0.3);
-      position: relative;
-      z-index: 100;
-    }
-    .countdown-label {
-      font-size: 0.85rem;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: gold;
-      margin-bottom: 8px;
-    }
-    .recap-subtext {
-      font-size: 1.05rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin: 0;
     }
 
     /* POSTER BANNER AT TOP */
     .hero-poster-container {
       max-width: 800px;
-      margin: 20px auto 20px auto;
+      margin: 35px auto 20px auto;
       padding: 0 20px;
       text-align: center;
       position: relative;
@@ -153,7 +129,7 @@
     }
 
     .hero-outreach {
-      padding: 30px 20px 60px 20px;
+      padding: 25px 20px 60px 20px;
       text-align: center;
       max-width: 900px;
       margin: 0 auto;
@@ -210,55 +186,119 @@
       border: 0;
     }
 
+    /* RECAP CARD MATCHING THE POSTER HIERARCHY */
     .aau-experience-card {
-      max-width: 1000px;
+      max-width: 920px;
       margin: 0 auto 80px auto;
       padding: 60px 30px;
-      background: rgba(0,0,0,0.4);
+      background: rgba(5, 5, 5, 0.85);
       border: 1px solid var(--white);
       box-shadow: 20px 20px 0px rgba(0,0,0,0.9);
       text-align: center;
       position: relative;
       z-index: 100;
     }
-
-    .recap-metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 20px;
-      margin: 35px 0;
+    .recap-presenter {
+      font-size: 0.85rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      opacity: 0.9;
+      margin-bottom: 12px;
+    }
+    .recap-main-title {
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      margin: 0 auto 10px auto;
+      font-size: clamp(2rem, 5vw, 3rem);
+      color: var(--gold);
+      line-height: 1.15;
+    }
+    .recap-subtitle {
+      font-size: 0.95rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 35px;
+      opacity: 0.95;
+    }
+    .recap-hero-stat {
+      margin: 15px auto 30px auto;
+      padding-bottom: 25px;
+      border-bottom: 1px solid rgba(255,255,255,0.18);
+      max-width: 720px;
+    }
+    .recap-big-number {
+      font-size: clamp(4.2rem, 14vw, 7.5rem);
+      font-weight: bold;
+      color: var(--gold);
+      line-height: 0.95;
+      letter-spacing: 2px;
+    }
+    .recap-big-label {
+      font-size: clamp(1.3rem, 3.5vw, 2.1rem);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      line-height: 1.25;
+      margin-top: 12px;
+      color: var(--white);
+    }
+    .recap-goal-note {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 6px 14px;
+      border: 1px dashed var(--gold);
+      color: var(--gold);
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .recap-split-row {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      max-width: 720px;
+      margin: 0 auto 28px auto;
+      flex-wrap: wrap;
+    }
+    .recap-split-col {
+      flex: 1 1 260px;
+      padding: 10px 25px;
       text-align: center;
     }
-    .recap-metric-box {
-      border: 1px dashed gold;
-      padding: 20px 15px;
-      background: rgba(255, 215, 0, 0.04);
+    .recap-split-col:first-child {
+      border-right: 1px solid rgba(245, 196, 0, 0.45);
     }
-    .recap-metric-number {
-      font-size: 2rem;
-      color: gold;
+    .recap-split-num {
+      font-size: clamp(2.6rem, 7vw, 4rem);
       font-weight: bold;
-      letter-spacing: 2px;
-      line-height: 1.2;
+      color: var(--gold);
+      line-height: 1.05;
     }
-    .recap-metric-label {
-      font-size: 0.85rem;
-      letter-spacing: 1.5px;
+    .recap-split-text {
+      font-size: 1.1rem;
       text-transform: uppercase;
+      letter-spacing: 3px;
       margin-top: 6px;
-      opacity: 0.9;
+      color: var(--white);
     }
-    .recap-metric-sub {
-      font-size: 0.75rem;
-      opacity: 0.7;
-      margin-top: 4px;
+    .recap-thank-you {
+      font-size: 1.15rem;
+      font-weight: bold;
+      margin: 18px auto 10px auto;
+      color: var(--white);
+    }
+    .recap-footer-meta {
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      opacity: 0.85;
+      margin-bottom: 35px;
     }
 
     .pillars-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 30px;
-      margin: 40px 0;
+      margin: 35px 0;
       text-align: left;
     }
     .pillar-box {
@@ -270,7 +310,7 @@
       letter-spacing: 2px;
       text-transform: uppercase;
       margin-top: 0;
-      color: gold;
+      color: var(--gold);
       font-size: 1.1rem;
     }
 
@@ -293,7 +333,7 @@
     }
     .aau-merch-section .subheading {
       font-size: 1rem;
-      color: gold;
+      color: var(--gold);
       letter-spacing: 2px;
       max-width: 850px;
       margin: 0 auto 50px auto;
@@ -341,11 +381,11 @@
       margin-top: 15px;
       padding: 10px 20px;
       font-size: 0.75rem;
-      border-color: gold;
-      color: gold;
+      border-color: var(--gold);
+      color: var(--gold);
     }
     .product-card .btn:hover {
-      background: gold;
+      background: var(--gold);
       color: #000;
     }
 
@@ -424,11 +464,11 @@
       font-size: 0.9rem;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: gold;
+      color: var(--gold);
       text-align: center;
       padding: 12px;
-      border: 1px dashed rgba(255, 215, 0, 0.4);
-      background: rgba(255, 215, 0, 0.03);
+      border: 1px dashed rgba(245, 196, 0, 0.4);
+      background: rgba(245, 196, 0, 0.03);
       transition: 0.3s;
       list-style: none;
     }
@@ -436,7 +476,7 @@
       display: none;
     }
     .pledge-dropdown summary:hover {
-      background: rgba(255, 215, 0, 0.1);
+      background: rgba(245, 196, 0, 0.1);
     }
     .pledge-content {
       padding: 20px 10px 10px 10px;
@@ -456,7 +496,7 @@
       padding: 15px;
     }
     .pledge-category h4 {
-      color: gold;
+      color: var(--gold);
       font-size: 0.95rem;
       letter-spacing: 2px;
       text-transform: uppercase;
@@ -505,6 +545,12 @@
       #custom-cursor { display: none; } 
       html { cursor: auto; }
       .aau-experience-card { padding: 30px 15px; }
+      .recap-split-col:first-child {
+        border-right: none;
+        border-bottom: 1px solid rgba(245, 196, 0, 0.45);
+        padding-bottom: 18px;
+        margin-bottom: 10px;
+      }
     }
     @media (max-width: 480px) {
       .product-grid { grid-template-columns: 1fr; }
@@ -524,12 +570,6 @@
     <a href="mailto:outreach@unlikelyangelbrand.com">Contact</a>
   </nav>
 
-  <!-- POST-EVENT BANNER -->
-  <div class="countdown-container">
-    <div class="countdown-label">Angels Among Us • December 19, 2026 • San Julian Park</div>
-    <p class="recap-subtext">265 Participant Check-Ins • 77% Above Our 150-Person Goal</p>
-  </div>
-
   <!-- POSTER DISPLAY AT THE TOP -->
   <div class="hero-poster-container">
     <img src="Angels-Among-Us-Poster.png" alt="Angels Among Us Poster">
@@ -539,7 +579,7 @@
     <h1>Human Connection First</h1>
     <p>"Fashion is our medium, but human connection is our mission. We believe that everyone deserves to be seen."</p>
     <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
-      <a class="btn" href="https://gofund.me/e01de7e1e" target="_blank" style="border-color: gold; color: gold;">Support Ongoing Outreach</a>
+      <a class="btn" href="https://gofund.me/e01de7e1e" target="_blank" style="border-color: var(--gold); color: var(--gold);">Support Ongoing Outreach</a>
       <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc8J_mX5pgKZ5sqNCjDHHj-yJr9LJsykhnEtt4jRhzPaoSVHA/viewform" target="_blank">Volunteer With Us</a>
     </div>
   </header>
@@ -557,50 +597,49 @@
     </div>
   </section>
 
-  <!-- 1. ANGELS AMONG US EXPERIENCE SECTION -->
+  <!-- 1. ANGELS AMONG US RECAP SECTION -->
   <section class="aau-experience-card">
-    <h2 style="letter-spacing: 6px; text-transform: uppercase; margin-bottom: 10px; font-size: 2.2rem;">Angels Among Us</h2>
-    <div style="font-size: 0.95rem; letter-spacing: 3px; text-transform: uppercase; color: gold; margin-bottom: 30px;">Community Wellness Recap • Dec 19, 2026 • San Julian Park</div>
-    
-    <p style="max-width: 800px; margin: 0 auto 30px auto; font-size: 1.1rem; opacity: 0.9; line-height: 1.8;">
-      On December 19, 2026, <strong>Angels Among Us</strong> brought a block-party-style wellness gathering to San Julian Park—surpassing our 150-person goal by 77% with 265 total participant check-ins across three core pillars:
-    </p>
+    <div class="recap-presenter">Unlikely Angel Brand Presents</div>
+    <h2 class="recap-main-title">Angels Among Us</h2>
+    <div class="recap-subtitle">A Community Wellness Experience</div>
 
-    <div class="recap-metrics-grid">
-      <div class="recap-metric-box">
-        <div class="recap-metric-number">265</div>
-        <div class="recap-metric-label">Participant Check-Ins</div>
-        <div class="recap-metric-sub">77% above 150 goal</div>
+    <div class="recap-hero-stat">
+      <div class="recap-big-number">265</div>
+      <div class="recap-big-label">Unhoused Neighbors Served</div>
+      <div class="recap-goal-note">Above Our 150-Person Goal • 77% Over Target</div>
+    </div>
+
+    <div class="recap-split-row">
+      <div class="recap-split-col">
+        <div class="recap-split-num">253</div>
+        <div class="recap-split-text">Meals</div>
       </div>
-      <div class="recap-metric-box">
-        <div class="recap-metric-number">253</div>
-        <div class="recap-metric-label">Meal Tickets Issued</div>
-        <div class="recap-metric-sub">Hot meals served</div>
-      </div>
-      <div class="recap-metric-box">
-        <div class="recap-metric-number">248</div>
-        <div class="recap-metric-label">Care Package Tickets</div>
-        <div class="recap-metric-sub">Essentials distributed</div>
+      <div class="recap-split-col">
+        <div class="recap-split-num">248</div>
+        <div class="recap-split-text">Care Packages</div>
       </div>
     </div>
+
+    <div class="recap-thank-you">Thank you for showing up for our community.</div>
+    <div class="recap-footer-meta">December 19, 2026 &bull; Skid Row, Los Angeles (San Julian Park)</div>
 
     <div class="pillars-grid">
       <div class="pillar-box">
         <h4>1. Body</h4>
-        <p style="font-size: 0.9rem; opacity: 0.8;">Hot chef-prepared meals, water, seasonal care packages, hygienic essentials, and clean apparel.</p>
+        <p style="font-size: 0.9rem; opacity: 0.8;">Hot meals, water, seasonal care packages, hygienic essentials, and clean apparel.</p>
       </div>
       <div class="pillar-box">
         <h4>2. Mind & Dignity</h4>
-        <p style="font-size: 0.9rem; opacity: 0.8;">On-site mobile haircuts, mobile shower access, and tailored styling to help guests feel renewed.</p>
+        <p style="font-size: 0.9rem; opacity: 0.8;">On-site wellness, grooming, and care that treats every guest with respect.</p>
       </div>
       <div class="pillar-box">
         <h4>3. Spirit</h4>
-        <p style="font-size: 0.9rem; opacity: 0.8;">Community connection, voluntary prayer/listening stations, photo portraits, and genuine conversation.</p>
+        <p style="font-size: 0.9rem; opacity: 0.8;">Community connection, support, and genuine presence in Skid Row.</p>
       </div>
     </div>
 
-    <div style="margin-top: 40px; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
-      <a class="btn" href="https://gofund.me/e01de7e1e" target="_blank" style="border-color: gold; color: gold; padding: 16px 36px;">Support Future Outreach</a>
+    <div style="margin-top: 35px; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+      <a class="btn" href="https://gofund.me/e01de7e1e" target="_blank" style="border-color: var(--gold); color: var(--gold); padding: 16px 36px;">Support Future Outreach</a>
       <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc8J_mX5pgKZ5sqNCjDHHj-yJr9LJsykhnEtt4jRhzPaoSVHA/viewform" target="_blank" style="padding: 16px 36px;">Join the Volunteer List</a>
     </div>
   </section>
@@ -669,21 +708,21 @@
       <p>Our street-level initiative delivers vital supplies, apparel, and direct presence to unsheltered individuals across Southern California.</p>
       
       <div class="movement-stats">
-        <div class="stat-item">• 3 Outreach Days Conducted</div>
-        <div class="stat-item">• $2,000+ Directly Raised</div>
-        <div class="stat-item">• 300+ Care Packages Hand-Delivered</div>
+        <div class="stat-item">&bull; 3 Outreach Days Conducted</div>
+        <div class="stat-item">&bull; $2,000+ Directly Raised</div>
+        <div class="stat-item">&bull; 300+ Care Packages Hand-Delivered</div>
       </div>
 
       <p style="font-size: 0.95rem; opacity: 0.8;">Every piece of merchandise purchased from Unlikely Angel Brand helps fund logistics, supplies, and preparation for future outreach initiatives.</p>
     </div>
   </section>
 
-  <!-- ITEM PLEDGE DIRECTORY (TARGETING 150 PEOPLE) -->
+  <!-- ITEM PLEDGE DIRECTORY -->
   <section class="pledge-section">
     <div class="pledge-card">
       <h2>Care Package & Supply Reference</h2>
       <p style="font-size: 0.95rem; opacity: 0.85; max-width: 650px; margin: 0 auto 20px auto;">
-        Our care package standard focuses on new, unused items and unopened hygiene essentials for up to 150 individuals. Open the list below to review our staple items or submit an ongoing supply pledge.
+        Our care package standard focuses on new, unused items and unopened hygiene essentials for our neighbors. Open the list below to review our staple items or submit an ongoing supply pledge.
       </p>
       
       <details class="pledge-dropdown">
@@ -693,14 +732,14 @@
           <div class="pledge-grid">
             <!-- BAGS & CLOTHING -->
             <div class="pledge-category">
-              <h4>Bags & Clothing (150 Target)</h4>
+              <h4>Bags & Clothing</h4>
               <ul>
-                <li><span>Care Bags (Drawstring/Reusable)</span> <span>150</span></li>
-                <li><span>Beanies</span> <span>150</span></li>
-                <li><span>Scarves</span> <span>150</span></li>
-                <li><span>Gloves</span> <span>150 pr</span></li>
-                <li><span>Socks</span> <span>150 pr</span></li>
-                <li><span>Rain Ponchos</span> <span>150</span></li>
+                <li><span>Care Bags (Drawstring/Reusable)</span> <span>Staple</span></li>
+                <li><span>Beanies</span> <span>Staple</span></li>
+                <li><span>Scarves</span> <span>Staple</span></li>
+                <li><span>Gloves</span> <span>Pairs</span></li>
+                <li><span>Socks</span> <span>Pairs</span></li>
+                <li><span>Rain Ponchos</span> <span>Staple</span></li>
               </ul>
             </div>
 
@@ -708,10 +747,10 @@
             <div class="pledge-category">
               <h4>Footwear & Dental</h4>
               <ul>
-                <li><span>Flip Flops (Assorted Adult Sizes)</span> <span>150 pr</span></li>
-                <li><span>Toothbrushes</span> <span>150</span></li>
-                <li><span>Travel Toothpaste</span> <span>150</span></li>
-                <li><span>Floss / Floss-Picks</span> <span>150 pk</span></li>
+                <li><span>Flip Flops (Assorted Adult Sizes)</span> <span>Pairs</span></li>
+                <li><span>Toothbrushes</span> <span>Staple</span></li>
+                <li><span>Travel Toothpaste</span> <span>Staple</span></li>
+                <li><span>Floss / Floss-Picks</span> <span>Packs</span></li>
               </ul>
             </div>
 
@@ -719,13 +758,13 @@
             <div class="pledge-category">
               <h4>Hygiene Essentials</h4>
               <ul>
-                <li><span>Deodorant</span> <span>150</span></li>
-                <li><span>Body / Cleansing Wipes</span> <span>150 pk</span></li>
-                <li><span>Hand Sanitizer</span> <span>150</span></li>
-                <li><span>Bar Soap / Body Wash</span> <span>150</span></li>
-                <li><span>Travel Lotion & Lip Balm</span> <span>150</span></li>
-                <li><span>Pocket Tissues & Washcloths</span> <span>150</span></li>
-                <li><span>Combs & Disposable Razors</span> <span>150</span></li>
+                <li><span>Deodorant</span> <span>Staple</span></li>
+                <li><span>Body / Cleansing Wipes</span> <span>Packs</span></li>
+                <li><span>Hand Sanitizer</span> <span>Staple</span></li>
+                <li><span>Bar Soap / Body Wash</span> <span>Staple</span></li>
+                <li><span>Travel Lotion & Lip Balm</span> <span>Staple</span></li>
+                <li><span>Pocket Tissues & Washcloths</span> <span>Staple</span></li>
+                <li><span>Combs & Disposable Razors</span> <span>Staple</span></li>
               </ul>
             </div>
 
@@ -733,13 +772,13 @@
             <div class="pledge-category">
               <h4>Food & First Aid</h4>
               <ul>
-                <li><span>Granola / Protein Bars</span> <span>150</span></li>
-                <li><span>Crackers / Chips / Snacks</span> <span>150</span></li>
-                <li><span>Fruit Snacks / Applesauce</span> <span>150</span></li>
-                <li><span>Shelf-Stable Protein Snacks</span> <span>150</span></li>
-                <li><span>Bottled Water</span> <span>150 bot</span></li>
-                <li><span>Electrolyte Drink Mix</span> <span>150 pk</span></li>
-                <li><span>Small Bandage Packs</span> <span>150 pk</span></li>
+                <li><span>Granola / Protein Bars</span> <span>Staple</span></li>
+                <li><span>Crackers / Chips / Snacks</span> <span>Staple</span></li>
+                <li><span>Fruit Snacks / Applesauce</span> <span>Staple</span></li>
+                <li><span>Shelf-Stable Protein Snacks</span> <span>Staple</span></li>
+                <li><span>Bottled Water</span> <span>Bottles</span></li>
+                <li><span>Electrolyte Drink Mix</span> <span>Packs</span></li>
+                <li><span>Small Bandage Packs</span> <span>Packs</span></li>
               </ul>
             </div>
           </div>
@@ -749,7 +788,7 @@
           </div>
 
           <div style="margin-top: 25px;">
-            <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfCJwjPN5EbDT-fvc42ARRK5-biLTCf9soM1KOoiUTSCuvsXg/viewform" target="_blank" style="padding: 12px 24px; font-size: 0.8rem; border-color: gold; color: gold;">Fill Out Item Pledge Form</a>
+            <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfCJwjPN5EbDT-fvc42ARRK5-biLTCf9soM1KOoiUTSCuvsXg/viewform" target="_blank" style="padding: 12px 24px; font-size: 0.8rem; border-color: var(--gold); color: var(--gold);">Fill Out Item Pledge Form</a>
           </div>
         </div>
       </details>
@@ -763,7 +802,7 @@
       We are always open to connecting with volunteers, safety teams, licensed medical/wellness professionals, hair stylists, and community partners for future outreach days.
     </p>
     <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
-      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc8J_mX5pgKZ5sqNCjDHHj-yJr9LJsykhnEtt4jRhzPaoSVHA/viewform" target="_blank" style="border-color: gold; color: gold;">Volunteer Application Form</a>
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc8J_mX5pgKZ5sqNCjDHHj-yJr9LJsykhnEtt4jRhzPaoSVHA/viewform" target="_blank" style="border-color: var(--gold); color: var(--gold);">Volunteer Application Form</a>
       <a class="btn" href="mailto:outreach@unlikelyangelbrand.com">Email Outreach Team</a>
     </div>
   </section>
@@ -774,7 +813,7 @@
       <a href="https://www.tiktok.com/@unlikelyangelbrand" target="_blank">TIKTOK</a>
       <a href="mailto:unlikelyangelbrand@gmail.com">CONTACT</a>
     </div>
-    <div class="copyright">© 2026 UNLIKELY ANGEL BRAND.</div>
+    <div class="copyright">&copy; 2026 UNLIKELY ANGEL BRAND.</div>
   </footer>
 
   <script>
