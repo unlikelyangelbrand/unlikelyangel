@@ -109,7 +109,7 @@
       }
     }
 
-    /* COUNTDOWN STYLING */
+    /* RECAP BANNER STYLING */
     .countdown-container {
       max-width: 800px;
       margin: 40px auto 10px auto;
@@ -125,35 +125,13 @@
       letter-spacing: 3px;
       text-transform: uppercase;
       color: gold;
-      margin-bottom: 15px;
+      margin-bottom: 8px;
     }
-    #countdown-timer {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 15px;
-    }
-    .time-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-width: 50px;
-    }
-    .time-box span:first-child {
-      font-size: 1.8rem;
-      font-weight: bold;
-      letter-spacing: 2px;
-    }
-    .time-unit {
-      font-size: 0.65rem;
+    .recap-subtext {
+      font-size: 1.05rem;
       letter-spacing: 2px;
       text-transform: uppercase;
-      opacity: 0.6;
-    }
-    .separator {
-      font-size: 1.5rem;
-      opacity: 0.4;
-      margin-top: -10px;
+      margin: 0;
     }
 
     /* POSTER BANNER AT TOP */
@@ -242,6 +220,38 @@
       text-align: center;
       position: relative;
       z-index: 100;
+    }
+
+    .recap-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 20px;
+      margin: 35px 0;
+      text-align: center;
+    }
+    .recap-metric-box {
+      border: 1px dashed gold;
+      padding: 20px 15px;
+      background: rgba(255, 215, 0, 0.04);
+    }
+    .recap-metric-number {
+      font-size: 2rem;
+      color: gold;
+      font-weight: bold;
+      letter-spacing: 2px;
+      line-height: 1.2;
+    }
+    .recap-metric-label {
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-top: 6px;
+      opacity: 0.9;
+    }
+    .recap-metric-sub {
+      font-size: 0.75rem;
+      opacity: 0.7;
+      margin-top: 4px;
     }
 
     .pillars-grid {
@@ -514,18 +524,10 @@
     <a href="mailto:outreach@unlikelyangelbrand.com">Contact</a>
   </nav>
 
-  <!-- COUNTDOWN TO DECEMBER 19, 2026 -->
+  <!-- POST-EVENT BANNER -->
   <div class="countdown-container">
-    <div class="countdown-label">Countdown to Angels Among Us • December 19, 2026</div>
-    <div id="countdown-timer">
-      <div class="time-box"><span id="days">00</span><span class="time-unit">Days</span></div>
-      <span class="separator">:</span>
-      <div class="time-box"><span id="hours">00</span><span class="time-unit">Hours</span></div>
-      <span class="separator">:</span>
-      <div class="time-box"><span id="minutes">00</span><span class="time-unit">Mins</span></div>
-      <span class="separator">:</span>
-      <div class="time-box"><span id="seconds">00</span><span class="time-unit">Secs</span></div>
-    </div>
+    <div class="countdown-label">Angels Among Us • December 19, 2026 • San Julian Park</div>
+    <p class="recap-subtext">265 Participant Check-Ins • 77% Above Our 150-Person Goal</p>
   </div>
 
   <!-- POSTER DISPLAY AT THE TOP -->
@@ -537,8 +539,8 @@
     <h1>Human Connection First</h1>
     <p>"Fashion is our medium, but human connection is our mission. We believe that everyone deserves to be seen."</p>
     <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
-      <a class="btn" href="https://gofund.me/e01de7e1e" target="_blank" style="border-color: gold; color: gold;">Support GoFundMe</a>
-      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc8J_mX5pgKZ5sqNCjDHHj-yJr9LJsykhnEtt4jRhzPaoSVHA/viewform" target="_blank">Become a Volunteer</a>
+      <a class="btn" href="https://gofund.me/e01de7e1e" target="_blank" style="border-color: gold; color: gold;">Support Ongoing Outreach</a>
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc8J_mX5pgKZ5sqNCjDHHj-yJr9LJsykhnEtt4jRhzPaoSVHA/viewform" target="_blank">Volunteer With Us</a>
     </div>
   </header>
 
@@ -558,11 +560,29 @@
   <!-- 1. ANGELS AMONG US EXPERIENCE SECTION -->
   <section class="aau-experience-card">
     <h2 style="letter-spacing: 6px; text-transform: uppercase; margin-bottom: 10px; font-size: 2.2rem;">Angels Among Us</h2>
-    <div style="font-size: 0.95rem; letter-spacing: 3px; text-transform: uppercase; color: gold; margin-bottom: 30px;">A Community Wellness Experience • Dec 19, 2026 • Downtown LA</div>
+    <div style="font-size: 0.95rem; letter-spacing: 3px; text-transform: uppercase; color: gold; margin-bottom: 30px;">Community Wellness Recap • Dec 19, 2026 • San Julian Park</div>
     
     <p style="max-width: 800px; margin: 0 auto 30px auto; font-size: 1.1rem; opacity: 0.9; line-height: 1.8;">
-      Moving beyond standard care package hand-outs, <strong>Angels Among Us</strong> transforms San Julian Park into an uplifting, block-party-style experience designed to serve 100–150 unhoused individuals with total dignity and respect.
+      On December 19, 2026, <strong>Angels Among Us</strong> brought a block-party-style wellness gathering to San Julian Park—surpassing our 150-person goal by 77% with 265 total participant check-ins across three core pillars:
     </p>
+
+    <div class="recap-metrics-grid">
+      <div class="recap-metric-box">
+        <div class="recap-metric-number">265</div>
+        <div class="recap-metric-label">Participant Check-Ins</div>
+        <div class="recap-metric-sub">77% above 150 goal</div>
+      </div>
+      <div class="recap-metric-box">
+        <div class="recap-metric-number">253</div>
+        <div class="recap-metric-label">Meal Tickets Issued</div>
+        <div class="recap-metric-sub">Hot meals served</div>
+      </div>
+      <div class="recap-metric-box">
+        <div class="recap-metric-number">248</div>
+        <div class="recap-metric-label">Care Package Tickets</div>
+        <div class="recap-metric-sub">Essentials distributed</div>
+      </div>
+    </div>
 
     <div class="pillars-grid">
       <div class="pillar-box">
@@ -580,15 +600,15 @@
     </div>
 
     <div style="margin-top: 40px; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
-      <a class="btn" href="https://gofund.me/e01de7e1e" target="_blank" style="border-color: gold; color: gold; padding: 16px 36px;">Back the GoFundMe Campaign</a>
-      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc8J_mX5pgKZ5sqNCjDHHj-yJr9LJsykhnEtt4jRhzPaoSVHA/viewform" target="_blank" style="padding: 16px 36px;">Sign Up to Volunteer</a>
+      <a class="btn" href="https://gofund.me/e01de7e1e" target="_blank" style="border-color: gold; color: gold; padding: 16px 36px;">Support Future Outreach</a>
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc8J_mX5pgKZ5sqNCjDHHj-yJr9LJsykhnEtt4jRhzPaoSVHA/viewform" target="_blank" style="padding: 16px 36px;">Join the Volunteer List</a>
     </div>
   </section>
 
   <!-- 2. SUPPORT ANGELS AMONG US MERCH SECTION -->
   <section class="aau-merch-section">
     <h2>Support Angels Among Us</h2>
-    <div class="subheading">50% of the proceeds go directly to the Angels Among Us event, supporting the unhoused in Skid Row on December 19th.</div>
+    <div class="subheading">Proceeds from the collection help fuel ongoing outreach and community wellness initiatives across Los Angeles.</div>
 
     <div class="product-grid">
       
@@ -661,9 +681,9 @@
   <!-- ITEM PLEDGE DIRECTORY (TARGETING 150 PEOPLE) -->
   <section class="pledge-section">
     <div class="pledge-card">
-      <h2>Care Package & Supply Targets</h2>
+      <h2>Care Package & Supply Reference</h2>
       <p style="font-size: 0.95rem; opacity: 0.85; max-width: 650px; margin: 0 auto 20px auto;">
-        We are preparing essentials for 150 individuals in Skid Row. Please provide new, unused items and unopened hygiene products. Click below to view the full supply list and fill out our item pledge form.
+        Our care package standard focuses on new, unused items and unopened hygiene essentials for up to 150 individuals. Open the list below to review our staple items or submit an ongoing supply pledge.
       </p>
       
       <details class="pledge-dropdown">
@@ -740,7 +760,7 @@
   <section class="get-involved-section">
     <h2 style="letter-spacing: 4px; text-transform: uppercase; font-size: 2rem; margin-bottom: 20px;">Join the Movement</h2>
     <p style="font-size: 1.1rem; opacity: 0.85; margin-bottom: 35px;">
-      We are actively seeking volunteers, safety teams, licensed medical/wellness professionals, hair stylists, and community partners for our upcoming outreach operations.
+      We are always open to connecting with volunteers, safety teams, licensed medical/wellness professionals, hair stylists, and community partners for future outreach days.
     </p>
     <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
       <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc8J_mX5pgKZ5sqNCjDHHj-yJr9LJsykhnEtt4jRhzPaoSVHA/viewform" target="_blank" style="border-color: gold; color: gold;">Volunteer Application Form</a>
@@ -770,32 +790,6 @@
       link.addEventListener('mouseenter', () => cursor.style.transform = 'translate(-50%, -50%) scale(3)');
       link.addEventListener('mouseleave', () => cursor.style.transform = 'translate(-50%, -50%) scale(1)');
     });
-
-    // COUNTDOWN SCRIPT
-    const eventDate = new Date("December 19, 2026 00:00:00").getTime();
-
-    function updateCountdown() {
-      const now = new Date().getTime();
-      const distance = eventDate - now;
-
-      if (distance < 0) {
-        document.getElementById("countdown-timer").innerHTML = "<div style='letter-spacing: 3px; font-size: 1rem; color: gold;'>THE EVENT IS TODAY</div>";
-        return;
-      }
-
-      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-      document.getElementById("days").innerText = String(days).padStart(2, '0');
-      document.getElementById("hours").innerText = String(hours).padStart(2, '0');
-      document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
-      document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
-    }
-
-    setInterval(updateCountdown, 1000);
-    updateCountdown();
   </script>
 </body>
 </html>
