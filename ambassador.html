@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>2027 Ambassador Program | Unlikely Angel Brand</title>
+  <meta name="description" content="Join the Unlikely Angel Brand 2027 Ambassador Program launching January 1, 2027. Earn 10% commission, up to 40% off eligible products, early access, and merchandise rewards.">
+  <meta name="keywords" content="Unlikely Angel, 2027 Ambassador Program, Brand Ambassador, Streetwear Outreach, Gabby Binion">
+  
+  <meta property="og:title" content="2027 Ambassador Program | Unlikely Angel Brand">
+  <meta property="og:description" content="Launching January 1, 2027. Fashion is our medium, human connection is our mission.">
+  <meta property="og:image" content="logo.png"> 
+  <meta property="og:url" content="https://unlikelyangelbrand.com/ambassador.html">
+
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+  
+  <style>
+    :root { 
+      --white: #f5f5f5; 
+      --gray: #333; 
+      --black: #050505; 
+      --gold: #f5c400;
+      --cursor-size: 20px;
+    }
+    html { scroll-behavior: smooth; cursor: none; } 
+    
+    body {
+      margin: 0; 
+      font-family: 'Special Elite', serif; 
+      background-color: var(--black);
+      background-image: url('paper.PNG'); 
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed; 
+      color: var(--white); 
+      line-height: 1.6; 
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    #custom-cursor {
+      position: fixed;
+      width: var(--cursor-size);
+      height: var(--cursor-size);
+      background: white;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 100000;
+      mix-blend-mode: difference;
+      transition: transform 0.15s ease-out;
+      transform: translate(-50%, -50%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed; 
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image: url("https://www.transparenttextures.com/patterns/film-grain.png");
+      opacity: 0.05; 
+      z-index: 9999; 
+      pointer-events: none; 
+      animation: grain 1.2s steps(6) infinite;
+    }
+
+    @keyframes grain {
+      0%, 100% { transform: translate(0, 0); }
+      10% { transform: translate(-1%, -1%); }
+      50% { transform: translate(-0.5%, 1.5%); }
+      90% { transform: translate(-1.5%, -1%); }
+    }
+
+    .announcement-bar { 
+      background: var(--white); 
+      color: #000; 
+      text-align: center; 
+      padding: 8px 0; 
+      font-size: 0.75rem; 
+      letter-spacing: 4px; 
+      text-transform: uppercase; 
+      font-weight: bold; 
+      border-bottom: 2px solid #555; 
+      position: relative; 
+      z-index: 10000; 
+    }
+    
+    nav { 
+      position: sticky; top: 0; background: rgba(5, 5, 5, 0.85); 
+      backdrop-filter: blur(10px); 
+      display: flex; justify-content: center; padding: 15px 0; z-index: 10000; 
+      border-bottom: 1px solid var(--gray); overflow-x: auto; white-space: nowrap;
+    }
+    nav a { color: var(--white); text-decoration: none; margin: 0 18px; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.7; transition: 0.3s; flex: 0 0 auto; }
+    nav a:hover { opacity: 1; }
+
+    nav a.active-link {
+      color: var(--gold) !important;
+      opacity: 1 !important;
+      font-weight: bold;
+    }
+
+    .hero-ambassador {
+      max-width: 960px;
+      margin: 45px auto 50px auto;
+      padding: 50px 28px;
+      background: rgba(5, 5, 5, 0.88);
+      border: 1px solid var(--white);
+      box-shadow: 16px 16px 0px rgba(0,0,0,0.9);
+      text-align: center;
+      position: relative;
+      z-index: 100;
+    }
+    .launch-tag {
+      display: inline-block;
+      padding: 6px 16px;
+      border: 1px dashed var(--gold);
+      color: var(--gold);
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .hero-ambassador h1 {
+      font-size: clamp(1.9rem, 5.5vw, 3.3rem);
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      margin: 0 0 14px 0;
+      line-height: 1.15;
+    }
+    .hero-ambassador .tagline {
+      font-size: 1.1rem;
+      font-style: italic;
+      opacity: 0.9;
+      max-width: 720px;
+      margin: 0 auto 32px auto;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 18px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 30px;
+      border: 2px solid var(--white);
+      color: var(--white);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-family: 'Special Elite', serif;
+      font-size: 0.85rem;
+      transition: 0.4s;
+      background: transparent;
+      position: relative;
+      z-index: 10000;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--white); color: #000; }
+    .btn-gold {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .btn-gold:hover {
+      background: var(--gold);
+      color: #000;
+    }
+
+    .program-section {
+      max-width: 1000px;
+      margin: 0 auto 70px auto;
+      padding: 50px 28px;
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 14px 14px 0px rgba(0,0,0,0.85);
+      position: relative;
+      z-index: 100;
+    }
+    .section-title {
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 5px;
+      font-size: clamp(1.4rem, 3.8vw, 2.1rem);
+      margin: 0 0 12px 0;
+    }
+    .section-subtitle {
+      text-align: center;
+      color: var(--gold);
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin: 0 auto 36px auto;
+      max-width: 740px;
+    }
+
+    .perks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+    .perk-card {
+      border: 1px dashed rgba(255, 255, 255, 0.35);
+      padding: 24px 20px;
+      background: rgba(5, 5, 5, 0.65);
+      text-align: left;
+    }
+    .perk-highlight {
+      font-size: 1.6rem;
+      color: var(--gold);
+      font-weight: bold;
+      letter-spacing: 1px;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+    .perk-card h3 {
+      margin: 0 0 8px 0;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .perk-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      opacity: 0.85;
+    }
+
+    .requirements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 20px;
+    }
+    .req-box {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(5, 5, 5, 0.65);
+      padding: 24px;
+      text-align: left;
+    }
+    .req-box h3 {
+      margin: 0 0 14px 0;
+      color: var(--gold);
+      font-size: 1.05rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      padding-bottom: 8px;
+    }
+    .req-box ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .req-box li {
+      padding: 6px 0;
+      font-size: 0.92rem;
+      opacity: 0.9;
+    }
+
+    .placeholder-note {
+      margin-top: 22px;
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+      color: var(--gold);
+      opacity: 0.9;
+      text-align: center;
+      min-height: 1.2em;
+    }
+
+    footer {
+      padding: 80px 20px;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      background: rgba(0,0,0,0.8);
+      position: relative;
+      z-index: 1000;
+    }
+    .social-links a {
+      color: var(--white);
+      text-decoration: none;
+      margin: 0 15px;
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      opacity: 0.6;
+      transition: 0.3s;
+    }
+    .social-links a:hover { opacity: 1; }
+    .copyright {
+      margin-top: 40px;
+      opacity: 0.3;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+    }
+
+    @media (max-width: 768px) {
+      .hero-ambassador, .program-section {
+        margin: 25px 15px 35px 15px;
+        padding: 32px 18px;
+      }
+      #custom-cursor { display: none; }
+      html { cursor: auto; }
+    }
+
+    @media (max-width: 480px) {
+      .perks-grid, .requirements-grid {
+        grid-template-columns: 1fr;
+      }
+      .btn {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="custom-cursor"></div>
+  <div class="announcement-bar">2027 Ambassador Program • Launches January 1, 2027</div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="https://www.etsy.com/shop/UnlikelyAngelBrand" target="_blank" rel="noopener noreferrer">Shop</a>
+    <a href="outreach.html">Outreach</a>
+    <a href="https://unlikelyangelproductions.mypixieset.com/" target="_blank" rel="noopener noreferrer">Productions</a>
+    <a href="ambassador.html" class="active-link">Ambassador</a>
+    <a href="index.html#faq">FAQs</a>
+  </nav>
+
+  <header class="hero-ambassador">
+    <div class="launch-tag">Program Launch Date • January 1, 2027</div>
+    <h1>2027 Ambassador Program</h1>
+    <p class="tagline">"Fashion is our medium, but human connection is our mission. Represent Unlikely Angel Brand and help shine a light on the overlooked."</p>
+
+    <div class="hero-actions">
+      <button type="button" class="btn btn-gold" id="apply-now-btn" onclick="handlePlaceholderClick('apply')">Apply Now</button>
+      <button type="button" class="btn" id="ambassador-login-btn" onclick="handlePlaceholderClick('login')">Ambassador Login</button>
+    </div>
+    <div class="placeholder-note" id="placeholder-status" aria-live="polite"></div>
+  </header>
+
+  <section class="program-section" aria-labelledby="perks-heading">
+    <h2 class="section-title" id="perks-heading">Ambassador Perks &amp; Benefits</h2>
+    <p class="section-subtitle">Designed for creators, stylists, storytellers, and community supporters starting January 1, 2027</p>
+
+    <div class="perks-grid">
+      <div class="perk-card">
+        <div class="perk-highlight">10%</div>
+        <h3>Commission</h3>
+        <p>Earn a 10% commission on qualifying referred orders once the 2027 program goes live.</p>
+      </div>
+
+      <div class="perk-card">
+        <div class="perk-highlight">Up to 40%</div>
+        <h3>Product Discount</h3>
+        <p>Receive up to 40% off eligible Unlikely Angel Brand products for personal styling and representation.</p>
+      </div>
+
+      <div class="perk-card">
+        <div class="perk-highlight">First Look</div>
+        <h3>Early Access</h3>
+        <p>Get early access to new releases and limited-edition drops before they open to the public.</p>
+      </div>
+
+      <div class="perk-card">
+        <div class="perk-highlight">Rewards</div>
+        <h3>Merchandise Rewards</h3>
+        <p>Opportunity to earn bonus merchandise rewards through active participation and community support.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="program-section" aria-labelledby="requirements-heading">
+    <h2 class="section-title" id="requirements-heading">Eligibility &amp; Participation</h2>
+    <p class="section-subtitle">Core expectations for 2027 ambassadors</p>
+
+    <div class="requirements-grid">
+      <div class="req-box">
+        <h3>Eligibility</h3>
+        <ul>
+          <li>&bull; Alignment with Unlikely Angel Brand's mission of visibility, respect, and community care.</li>
+          <li>&bull; Active social presence or creative community engagement (content, styling, photography, or outreach).</li>
+          <li>&bull; Willingness to represent the brand authentically starting January 1, 2027.</li>
+        </ul>
+      </div>
+
+      <div class="req-box">
+        <h3>Participation Requirements</h3>
+        <ul>
+          <li>&bull; Share authentic posts, styling, or stories featuring Unlikely Angel Brand pieces and initiatives.</li>
+          <li>&bull; Follow program guidelines and communicate clearly with the Unlikely Angel team.</li>
+          <li>&bull; Support the spirit of direct action and community connection across Los Angeles and beyond.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="social-links">
+      <a href="https://www.instagram.com/unlikelyangelbrand/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
+      <a href="https://www.tiktok.com/@unlikelyangelbrand" target="_blank" rel="noopener noreferrer">TIKTOK</a>
+      <a href="mailto:unlikelyangelbrand@gmail.com">CONTACT</a>
+    </div>
+    <div class="copyright">&copy; 2026 UNLIKELY ANGEL BRAND.</div>
+  </footer>
+
+  <script>
+    const cursor = document.getElementById('custom-cursor');
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+
+    const interactiveEls = document.querySelectorAll('a, .btn');
+    interactiveEls.forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.style.transform = 'translate(-50%, -50%) scale(3)');
+      el.addEventListener('mouseleave', () => cursor.style.transform = 'translate(-50%, -50%) scale(1)');
+    });
+
+    function handlePlaceholderClick(actionType) {
+      const statusEl = document.getElementById('placeholder-status');
+      if (!statusEl) return;
+      if (actionType === 'apply') {
+        statusEl.textContent = '2027 Ambassador applications open with the January 1, 2027 launch (Phase 1A placeholder).';
+      } else if (actionType === 'login') {
+        statusEl.textContent = 'Ambassador portal login will be connected in a later phase (Phase 1A placeholder).';
+      }
+    }
+  </script>
+</body>
+</html>
