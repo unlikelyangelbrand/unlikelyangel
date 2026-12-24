@@ -257,6 +257,16 @@
       opacity: 0.9;
     }
 
+    .apply-cta-section {
+      text-align: center;
+    }
+    .apply-cta-text {
+      max-width: 680px;
+      margin: 0 auto 28px auto;
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+
     .placeholder-note {
       margin-top: 22px;
       font-size: 0.82rem;
@@ -333,10 +343,9 @@
     <p class="tagline">"Fashion is our medium, but human connection is our mission. Represent Unlikely Angel Brand and help shine a light on the overlooked."</p>
 
     <div class="hero-actions">
-      <button type="button" class="btn btn-gold" id="apply-now-btn" onclick="handlePlaceholderClick('apply')">Apply Now</button>
-      <button type="button" class="btn" id="ambassador-login-btn" onclick="handlePlaceholderClick('login')">Ambassador Login</button>
+      <button type="button" class="btn" id="ambassador-login-btn" onclick="handlePlaceholderClick('login')">Existing Ambassador Login</button>
     </div>
-    <div class="placeholder-note" id="placeholder-status" aria-live="polite"></div>
+    <div class="placeholder-note" id="login-placeholder-status" aria-live="polite"></div>
   </header>
 
   <section class="program-section" aria-labelledby="perks-heading">
@@ -396,6 +405,15 @@
     </div>
   </section>
 
+  <section class="program-section apply-cta-section" aria-labelledby="apply-heading">
+    <h2 class="section-title" id="apply-heading">Ready to Become an Angel?</h2>
+    <p class="apply-cta-text">Please review the program eligibility and participation requirements above before submitting your application.</p>
+    <div class="hero-actions">
+      <button type="button" class="btn btn-gold" id="apply-now-btn" onclick="handlePlaceholderClick('apply')">Apply Now</button>
+    </div>
+    <div class="placeholder-note" id="apply-placeholder-status" aria-live="polite"></div>
+  </section>
+
   <footer>
     <div class="social-links">
       <a href="https://www.instagram.com/unlikelyangelbrand/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
@@ -419,12 +437,16 @@
     });
 
     function handlePlaceholderClick(actionType) {
-      const statusEl = document.getElementById('placeholder-status');
-      if (!statusEl) return;
       if (actionType === 'apply') {
-        statusEl.textContent = '2027 Ambassador applications open with the January 1, 2027 launch (Phase 1A placeholder).';
+        const applyStatusEl = document.getElementById('apply-placeholder-status');
+        if (applyStatusEl) {
+          applyStatusEl.textContent = '2027 Ambassador applications open with the January 1, 2027 launch (Phase 1A placeholder).';
+        }
       } else if (actionType === 'login') {
-        statusEl.textContent = 'Ambassador portal login will be connected in a later phase (Phase 1A placeholder).';
+        const loginStatusEl = document.getElementById('login-placeholder-status');
+        if (loginStatusEl) {
+          loginStatusEl.textContent = 'Ambassador portal login will be connected in a later phase (Phase 1A placeholder).';
+        }
       }
     }
   </script>
