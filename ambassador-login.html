@@ -441,9 +441,9 @@
   </footer>
 
   <script>
-    // Replace these two values with your Supabase Project URL and public publishable / anon key.
+    // Replace YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY with your public publishable / anon key.
     // Never place your database password or secret/service_role key in frontend code.
-    const SUPABASE_URL = 'YOUR_SUPABASE_PROJECT_URL';
+    const SUPABASE_URL = 'https://lcdocispezonxqvwtltq.supabase.co';
     const SUPABASE_PUBLISHABLE_KEY = 'YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY';
 
     const cursor = document.getElementById('custom-cursor');
@@ -571,7 +571,7 @@
       if (!supabaseClient) {
         setStatus(
           'error',
-          'Supabase is not configured yet. Please add your Supabase project URL and public publishable key in ambassador-login.html.'
+          'Supabase is not configured yet. Please add your public publishable key in ambassador-login.html.'
         );
         return;
       }
