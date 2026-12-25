@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Ambassador Login | Unlikely Angel Brand</title>
-  <meta name="description" content="Sign in to the Unlikely Angel Brand 2027 Ambassador Portal.">
-  <meta property="og:title" content="Ambassador Login | Unlikely Angel Brand">
-  <meta property="og:description" content="Existing ambassador and administrator login for Unlikely Angel Brand.">
+  <title>Reset Password | Unlikely Angel Brand</title>
+  <meta name="description" content="Reset your password for the Unlikely Angel Brand 2027 Ambassador Portal.">
+  <meta property="og:title" content="Reset Password | Unlikely Angel Brand">
+  <meta property="og:description" content="Password recovery for Unlikely Angel Brand ambassadors and administrators.">
   <meta property="og:image" content="logo.png">
-  <meta property="og:url" content="https://unlikelyangelbrand.com/ambassador-login.html">
+  <meta property="og:url" content="https://unlikelyangelbrand.com/ambassador-reset-password.html">
 
   <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -265,6 +265,12 @@
       color: #000;
     }
 
+    .helper-note {
+      margin: -10px 0 18px 0;
+      font-size: 0.78rem;
+      opacity: 0.75;
+    }
+
     .status-box {
       display: none;
       margin-top: 20px;
@@ -374,14 +380,15 @@
   </nav>
 
   <main>
-    <section class="login-card" aria-labelledby="login-heading">
+    <section class="login-card" aria-labelledby="reset-heading">
       <div class="login-header">
-        <div class="launch-tag">Portal Access</div>
-        <h1 id="login-heading">Ambassador Login</h1>
-        <p>Sign in with your approved email and password to verify your portal access.</p>
+        <div class="launch-tag" id="reset-tag">Password Recovery</div>
+        <h1 id="reset-heading">Reset Password</h1>
+        <p id="reset-subtitle">Enter your registered email address to receive a password reset link.</p>
       </div>
 
-      <form id="login-form" novalidate>
+      <!-- Step 1: Request Password Reset Email -->
+      <form id="request-form" novalidate>
         <div class="form-group">
           <label for="email">Email Address</label>
           <input
@@ -395,38 +402,70 @@
           >
         </div>
 
+        <button type="submit" id="request-submit-btn" class="btn">Send Reset Link</button>
+      </form>
+
+      <!-- Step 2: Set New Password (shown only after verified recovery flow) -->
+      <form id="update-password-form" style="display: none;" novalidate>
         <div class="form-group">
-          <label for="password">Password</label>
+          <label for="new-password">New Password</label>
           <div class="input-wrap">
             <input
               type="password"
-              id="password"
-              name="password"
+              id="new-password"
+              name="new-password"
               class="form-control has-toggle"
-              autocomplete="current-password"
-              placeholder="Enter your password"
+              autocomplete="new-password"
+              placeholder="Enter a new password"
+              minlength="6"
               required
             >
             <button
               type="button"
-              id="toggle-password-btn"
+              id="toggle-new-password-btn"
               class="toggle-password-btn"
-              aria-label="Show password"
+              aria-label="Show new password"
               aria-pressed="false"
             >Show</button>
           </div>
         </div>
 
-        <button type="submit" id="login-submit-btn" class="btn">Login</button>
+        <div class="form-group">
+          <label for="confirm-password">Confirm New Password</label>
+          <div class="input-wrap">
+            <input
+              type="password"
+              id="confirm-password"
+              name="confirm-password"
+              class="form-control has-toggle"
+              autocomplete="new-password"
+              placeholder="Re-enter your new password"
+              minlength="6"
+              required
+            >
+            <button
+              type="button"
+              id="toggle-confirm-password-btn"
+              class="toggle-password-btn"
+              aria-label="Show confirm password"
+              aria-pressed="false"
+            >Show</button>
+          </div>
+        </div>
+
+        <p class="helper-note">Use at least 6 characters for your new password.</p>
+
+        <button type="submit" id="update-submit-btn" class="btn">Update Password</button>
       </form>
 
       <div id="status-box" class="status-box" role="status" aria-live="polite"></div>
 
-      <button type="button" id="sign-out-btn" class="btn btn-secondary" style="display: none;">Sign Out</button>
+      <button type="button" id="retry-sign-out-btn" class="btn btn-secondary" style="display: none;">Retry Sign Out</button>
+      <a href="ambassador-login.html" id="back-to-login-btn" class="btn btn-secondary" style="display: none;">Return to Login</a>
 
       <div class="form-links">
-        <a href="ambassador-reset-password.html">Forgot Password?</a>
-        <a href="ambassador.html">&larr; Back to Ambassador Page</a>
+        <a href="ambassador-login.html">&larr; Back to Login</a>
+        <a href="ambassador.html">Ambassador Page</a>
       </div>
     </section>
   </main>
@@ -443,6 +482,8 @@
   <script>
     const SUPABASE_URL = 'https://lcdocispezonxqvwltlq.supabase.co';
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_xm5UdNiMxhJNMX_Gb8LxWQ_AW-5PaB7';
+    const RESET_REDIRECT_URL = 'https://unlikelyangelbrand.com/ambassador-reset-password.html';
+    const MIN_PASSWORD_LENGTH = 6;
 
     const cursor = document.getElementById('custom-cursor');
     document.addEventListener('mousemove', (e) => {
@@ -456,13 +497,24 @@
       el.addEventListener('mouseleave', () => cursor.style.transform = 'translate(-50%, -50%) scale(1)');
     });
 
-    const loginForm = document.getElementById('login-form');
+    const resetTag = document.getElementById('reset-tag');
+    const resetHeading = document.getElementById('reset-heading');
+    const resetSubtitle = document.getElementById('reset-subtitle');
+
+    const requestForm = document.getElementById('request-form');
     const emailInput = document.getElementById('email');
-    const passwordInput = document.getElementById('password');
-    const togglePasswordBtn = document.getElementById('toggle-password-btn');
-    const loginSubmitBtn = document.getElementById('login-submit-btn');
+    const requestSubmitBtn = document.getElementById('request-submit-btn');
+
+    const updateForm = document.getElementById('update-password-form');
+    const newPasswordInput = document.getElementById('new-password');
+    const confirmPasswordInput = document.getElementById('confirm-password');
+    const toggleNewPasswordBtn = document.getElementById('toggle-new-password-btn');
+    const toggleConfirmPasswordBtn = document.getElementById('toggle-confirm-password-btn');
+    const updateSubmitBtn = document.getElementById('update-submit-btn');
+
     const statusBox = document.getElementById('status-box');
-    const signOutBtn = document.getElementById('sign-out-btn');
+    const retrySignOutBtn = document.getElementById('retry-sign-out-btn');
+    const backToLoginBtn = document.getElementById('back-to-login-btn');
 
     let supabaseClient = null;
     if (
@@ -474,148 +526,345 @@
       supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
     }
 
+    let recoverySessionVerified = false;
+    let expectedRecoveryUserId = null;
+
     function setStatus(type, message) {
       statusBox.className = 'status-box is-visible';
       if (type) statusBox.classList.add('is-' + type);
       statusBox.textContent = message;
     }
 
-    function setLoading(isLoading) {
-      loginSubmitBtn.disabled = isLoading;
-      emailInput.disabled = isLoading;
-      passwordInput.disabled = isLoading;
-      togglePasswordBtn.disabled = isLoading;
-      loginSubmitBtn.textContent = isLoading ? 'Signing In...' : 'Login';
+    function clearStatus() {
+      statusBox.className = 'status-box';
+      statusBox.textContent = '';
     }
 
-    togglePasswordBtn.addEventListener('click', () => {
-      const showing = passwordInput.type === 'text';
-      passwordInput.type = showing ? 'password' : 'text';
-      togglePasswordBtn.textContent = showing ? 'Show' : 'Hide';
-      togglePasswordBtn.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
-      togglePasswordBtn.setAttribute('aria-pressed', showing ? 'false' : 'true');
-    });
+    function setRequestLoading(isLoading) {
+      requestSubmitBtn.disabled = isLoading;
+      emailInput.disabled = isLoading;
+      requestSubmitBtn.textContent = isLoading ? 'Sending...' : 'Send Reset Link';
+    }
 
-    async function verifyProfileAccess(user) {
-      setStatus('loading', 'Verifying your account role and approval status...');
+    function setUpdateLoading(isLoading) {
+      updateSubmitBtn.disabled = isLoading;
+      newPasswordInput.disabled = isLoading;
+      confirmPasswordInput.disabled = isLoading;
+      toggleNewPasswordBtn.disabled = isLoading;
+      toggleConfirmPasswordBtn.disabled = isLoading;
+      updateSubmitBtn.textContent = isLoading ? 'Updating...' : 'Update Password';
+    }
 
-      const { data: profile, error: profileError } = await supabaseClient
-        .from('profiles')
-        .select('id, role, status, full_name')
-        .eq('id', user.id)
-        .maybeSingle();
+    function showRequestMode() {
+      recoverySessionVerified = false;
+      expectedRecoveryUserId = null;
+      resetTag.textContent = 'Password Recovery';
+      resetHeading.textContent = 'Reset Password';
+      resetSubtitle.textContent = 'Enter your registered email address to receive a password reset link.';
+      requestForm.style.display = 'block';
+      updateForm.style.display = 'none';
+      retrySignOutBtn.style.display = 'none';
+      backToLoginBtn.style.display = 'none';
+    }
 
-      if (profileError || !profile) {
-        await supabaseClient.auth.signOut();
-        signOutBtn.style.display = 'none';
-        setStatus(
-          'error',
-          'Access denied. We could not verify your profile permissions. Please contact unlikelyangelbrand@gmail.com for assistance.'
-        );
-        return;
-      }
+    function showUpdateMode() {
+      recoverySessionVerified = true;
+      resetTag.textContent = 'Set New Password';
+      resetHeading.textContent = 'Create New Password';
+      resetSubtitle.textContent = 'Your recovery link is verified. Enter and confirm your new password below.';
+      requestForm.style.display = 'none';
+      updateForm.style.display = 'block';
+      retrySignOutBtn.style.display = 'none';
+      backToLoginBtn.style.display = 'none';
+      clearStatus();
+    }
 
-      const role = profile.role;
-      const status = profile.status;
-
-      if (status === 'inactive') {
-        await supabaseClient.auth.signOut();
-        signOutBtn.style.display = 'none';
-        setStatus(
-          'error',
-          'Access denied. Your account is currently inactive, and you have been signed out. Please contact unlikelyangelbrand@gmail.com if you believe this is an error.'
-        );
-        return;
-      }
-
-      if (status === 'approved' && role === 'administrator') {
-        signOutBtn.style.display = 'inline-block';
-        setStatus(
-          'success',
-          'Administrator login successful. Your account is verified and approved. Dashboard access will be connected in an upcoming phase.'
-        );
-        return;
-      }
-
-      if (status === 'approved' && role === 'ambassador') {
-        signOutBtn.style.display = 'inline-block';
-        setStatus(
-          'success',
-          'Ambassador login successful. Your account is verified and approved. Dashboard access will be connected in an upcoming phase.'
-        );
-        return;
-      }
-
-      if (status === 'pending' && role === 'ambassador') {
-        signOutBtn.style.display = 'inline-block';
-        setStatus(
-          'warning',
-          'Your ambassador account is currently pending administrator approval. Please check back once your account has been reviewed.'
-        );
-        return;
-      }
-
-      await supabaseClient.auth.signOut();
-      signOutBtn.style.display = 'none';
+    function completeResetUiAfterSignOut() {
+      recoverySessionVerified = false;
+      expectedRecoveryUserId = null;
+      newPasswordInput.value = '';
+      confirmPasswordInput.value = '';
+      updateForm.style.display = 'none';
+      retrySignOutBtn.style.display = 'none';
+      resetTag.textContent = 'Password Updated';
+      resetHeading.textContent = 'Password Reset Complete';
+      resetSubtitle.textContent = 'Your password has been updated and your recovery session has been signed out.';
+      backToLoginBtn.style.display = 'inline-block';
       setStatus(
-        'error',
-        'Access denied. Your account role or approval status is not permitted to access this portal.'
+        'success',
+        'Your password has been updated successfully. You have been signed out—return to the login page to sign in with your new password.'
       );
     }
 
-    loginForm.addEventListener('submit', async (event) => {
+    function wirePasswordToggle(input, button, label) {
+      button.addEventListener('click', () => {
+        const showing = input.type === 'text';
+        input.type = showing ? 'password' : 'text';
+        button.textContent = showing ? 'Show' : 'Hide';
+        button.setAttribute('aria-label', (showing ? 'Show ' : 'Hide ') + label);
+        button.setAttribute('aria-pressed', showing ? 'false' : 'true');
+      });
+    }
+
+    wirePasswordToggle(newPasswordInput, toggleNewPasswordBtn, 'new password');
+    wirePasswordToggle(confirmPasswordInput, toggleConfirmPasswordBtn, 'confirm password');
+
+    function checkUrlErrors() {
+      const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+      const searchParams = new URLSearchParams(window.location.search);
+
+      const errorCode = hashParams.get('error_code') || searchParams.get('error_code');
+      const errorDescription = hashParams.get('error_description') || searchParams.get('error_description');
+      const errorParam = hashParams.get('error') || searchParams.get('error');
+
+      if (errorParam || errorCode) {
+        showRequestMode();
+        const isExpired =
+          errorCode === 'otp_expired' ||
+          (errorDescription && errorDescription.toLowerCase().includes('expired'));
+        setStatus(
+          'error',
+          isExpired
+            ? 'This password reset link has expired. Please request a new reset link below.'
+            : 'This password reset link is invalid or has already been used. Please request a new reset link below.'
+        );
+      }
+    }
+
+    async function verifyRecoveryUserMatch() {
+      if (!supabaseClient || !expectedRecoveryUserId) {
+        showRequestMode();
+        setStatus(
+          'error',
+          'This password reset link is invalid or has expired. Please request a new reset link below.'
+        );
+        return;
+      }
+
+      const { data: userData, error: userError } = await supabaseClient.auth.getUser();
+      const authenticatedUserId = userData?.user?.id;
+
+      if (userError || !authenticatedUserId || authenticatedUserId !== expectedRecoveryUserId) {
+        showRequestMode();
+        setStatus(
+          'error',
+          'We could not verify your recovery session. Please request a new password reset link below.'
+        );
+        return;
+      }
+
+      showUpdateMode();
+    }
+
+    if (supabaseClient) {
+      checkUrlErrors();
+
+      supabaseClient.auth.onAuthStateChange((event, session) => {
+        if (event === 'PASSWORD_RECOVERY') {
+          const eventUserId = session?.user?.id;
+          if (!eventUserId) {
+            showRequestMode();
+            setStatus(
+              'error',
+              'This password reset link is invalid or has expired. Please request a new reset link below.'
+            );
+            return;
+          }
+
+          if (!expectedRecoveryUserId) {
+            expectedRecoveryUserId = eventUserId;
+          }
+
+          if (eventUserId !== expectedRecoveryUserId) {
+            recoverySessionVerified = false;
+            updateForm.style.display = 'none';
+            setStatus(
+              'error',
+              'Recovery session user mismatch detected. Please request a new password reset link.'
+            );
+            return;
+          }
+
+          setStatus('loading', 'Verifying your password recovery session...');
+          setTimeout(() => {
+            void verifyRecoveryUserMatch();
+          }, 0);
+        } else if (event === 'SIGNED_OUT') {
+          recoverySessionVerified = false;
+          expectedRecoveryUserId = null;
+        }
+      });
+    }
+
+    requestForm.addEventListener('submit', async (event) => {
       event.preventDefault();
 
       if (!supabaseClient) {
         setStatus(
           'error',
-          'Supabase is not configured yet. Please add your public publishable key in ambassador-login.html.'
+          'Supabase is not configured yet. Please check your public publishable key in ambassador-reset-password.html.'
         );
         return;
       }
 
       const email = emailInput.value.trim();
-      const password = passwordInput.value;
 
-      if (!email || !password) {
-        setStatus('error', 'Please enter both your email address and password.');
+      if (!email) {
+        setStatus('error', 'Please enter your email address.');
         return;
       }
 
-      setLoading(true);
-      setStatus('loading', 'Signing you in...');
+      setRequestLoading(true);
+      setStatus('loading', 'Submitting your password reset request...');
 
       try {
-        const { data, error } = await supabaseClient.auth.signInWithPassword({
-          email,
-          password
+        const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+          redirectTo: RESET_REDIRECT_URL
         });
 
-        if (error || !data?.user) {
-          signOutBtn.style.display = 'none';
+        if (error) {
           setStatus(
             'error',
-            error?.message || 'Unable to sign in. Please check your email and password and try again.'
+            'Unable to send a password reset email right now. Please try again later.'
           );
           return;
         }
 
-        await verifyProfileAccess(data.user);
+        emailInput.value = '';
+        setStatus(
+          'success',
+          'If an account exists for that email address, a password reset link has been sent. Please check your inbox and spam folder.'
+        );
       } catch (err) {
-        signOutBtn.style.display = 'none';
-        const detail = err?.message ? ` (${err.message})` : '';
-        setStatus('error', `Unable to reach the sign-in service${detail}. Please check your connection and try again.`);
+        setStatus(
+          'error',
+          'Unable to send a password reset email right now. Please check your connection and try again.'
+        );
       } finally {
-        setLoading(false);
+        setRequestLoading(false);
       }
     });
 
-    signOutBtn.addEventListener('click', async () => {
+    updateForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      if (!supabaseClient) {
+        setStatus(
+          'error',
+          'Supabase is not configured yet. Please check your public publishable key in ambassador-reset-password.html.'
+        );
+        return;
+      }
+
+      if (!recoverySessionVerified || !expectedRecoveryUserId) {
+        showRequestMode();
+        setStatus(
+          'error',
+          'Your recovery session could not be verified. Please request a new password reset link.'
+        );
+        return;
+      }
+
+      const newPassword = newPasswordInput.value;
+      const confirmPassword = confirmPasswordInput.value;
+
+      if (!newPassword || !confirmPassword) {
+        setStatus('error', 'Please enter and confirm your new password.');
+        return;
+      }
+
+      if (newPassword.length < MIN_PASSWORD_LENGTH) {
+        setStatus('error', `Your new password must be at least ${MIN_PASSWORD_LENGTH} characters long.`);
+        return;
+      }
+
+      if (newPassword !== confirmPassword) {
+        setStatus('error', 'Passwords do not match. Please re-enter both fields.');
+        return;
+      }
+
+      setUpdateLoading(true);
+      setStatus('loading', 'Verifying session and updating your password...');
+
+      try {
+        const { data: currentUserData, error: currentUserError } = await supabaseClient.auth.getUser();
+        const currentUserId = currentUserData?.user?.id;
+
+        if (currentUserError || !currentUserId || currentUserId !== expectedRecoveryUserId) {
+          showRequestMode();
+          setStatus(
+            'error',
+            'Your recovery session is no longer valid or does not match the verified recovery account. Please request a new reset link.'
+          );
+          return;
+        }
+
+        const { error: updateError } = await supabaseClient.auth.updateUser({
+          password: newPassword
+        });
+
+        if (updateError) {
+          setStatus(
+            'error',
+            updateError.message || 'Unable to update your password. Please try a different password.'
+          );
+          return;
+        }
+
+        const { error: signOutError } = await supabaseClient.auth.signOut();
+
+        if (signOutError) {
+          recoverySessionVerified = false;
+          expectedRecoveryUserId = null;
+          newPasswordInput.value = '';
+          confirmPasswordInput.value = '';
+          updateForm.style.display = 'none';
+          retrySignOutBtn.style.display = 'inline-block';
+          backToLoginBtn.style.display = 'inline-block';
+          setStatus(
+            'warning',
+            'Your password was updated, but signing out could not be completed. Use Retry Sign Out below to finish signing out.'
+          );
+          return;
+        }
+
+        completeResetUiAfterSignOut();
+      } catch (err) {
+        const detail = err?.message ? ` (${err.message})` : '';
+        setStatus(
+          'error',
+          `An unexpected error occurred while updating your password${detail}. Please try again.`
+        );
+      } finally {
+        setUpdateLoading(false);
+      }
+    });
+
+    retrySignOutBtn.addEventListener('click', async () => {
       if (!supabaseClient) return;
-      await supabaseClient.auth.signOut();
-      signOutBtn.style.display = 'none';
-      passwordInput.value = '';
-      setStatus('warning', 'You have been signed out.');
+
+      retrySignOutBtn.disabled = true;
+      setStatus('loading', 'Signing out of your session...');
+
+      try {
+        const { error: signOutError } = await supabaseClient.auth.signOut();
+        if (signOutError) {
+          setStatus(
+            'warning',
+            'Your password was updated, but signing out still encountered an error. Please try Retry Sign Out again.'
+          );
+          return;
+        }
+
+        completeResetUiAfterSignOut();
+      } catch (err) {
+        setStatus(
+          'warning',
+          'Your password was updated, but signing out still encountered an error. Please try Retry Sign Out again.'
+        );
+      } finally {
+        retrySignOutBtn.disabled = false;
+      }
     });
   </script>
 </body>
