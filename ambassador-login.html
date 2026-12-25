@@ -201,15 +201,15 @@
     }
 
     .form-control.has-toggle {
-      padding-right: 78px;
+      padding-right: 84px;
     }
 
     .toggle-password-btn {
       position: absolute;
       right: 8px;
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      color: var(--white);
+      background: #141414;
+      border: 1px solid var(--gold);
+      color: var(--gold);
       font-family: 'Special Elite', serif;
       font-size: 0.72rem;
       letter-spacing: 1.5px;
@@ -220,8 +220,8 @@
     }
 
     .toggle-password-btn:hover {
-      border-color: var(--gold);
-      color: var(--gold);
+      background: var(--gold);
+      color: #000;
     }
 
     .btn {
@@ -603,7 +603,8 @@
         await verifyProfileAccess(data.user);
       } catch (err) {
         signOutBtn.style.display = 'none';
-        setStatus('error', 'An unexpected error occurred while signing in. Please try again.');
+        const detail = err?.message ? ` (${err.message})` : '';
+        setStatus('error', `Unable to reach the sign-in service${detail}. Please check your connection and try again.`);
       } finally {
         setLoading(false);
       }
