@@ -145,7 +145,7 @@ BEGIN
    RAISE EXCEPTION 'Account is already active without this activation record.';
  END IF;
  INSERT INTO public.ambassador_agreement_acceptances(user_id,agreement_version,agreement_path,agreement_git_blob_sha)
- VALUES(target_user,accepted_version,'ambassador-agreement-2027-v1.html','26028a403352fdc35b515a72628298345160c99f') ON CONFLICT DO NOTHING;
+ VALUES(target_user,accepted_version,'ambassador-agreement-2027-v1.html','46341ae82e3d624bcc4e877cad45949f305d1284') ON CONFLICT DO NOTHING;
  UPDATE public.profiles SET status='approved',updated_at=now() WHERE id=target_user AND status='pending';
  RETURN true;
 END $$;
