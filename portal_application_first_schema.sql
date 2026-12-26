@@ -153,7 +153,7 @@ REVOKE ALL ON FUNCTION public.complete_ambassador_activation(uuid,text) FROM PUB
 GRANT EXECUTE ON FUNCTION public.complete_ambassador_activation(uuid,text) TO service_role;
 -- Prevent manual profile approval from bypassing required agreement acceptance.
 CREATE FUNCTION public.require_application_agreement()
-RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path='' AS $
+RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path='' AS $$
 BEGIN
   IF NEW.role='ambassador' AND NEW.status='approved' AND EXISTS(
      SELECT 1 FROM auth.users u JOIN public.ambassador_requests r ON r.email=lower(u.email)
@@ -161,7 +161,7 @@ BEGIN
     AND NOT EXISTS(SELECT 1 FROM public.ambassador_agreement_acceptances a WHERE a.user_id=NEW.id AND a.agreement_version='2027-v1')
   THEN RAISE EXCEPTION 'The approved applicant must activate and accept the current agreement first.'; END IF;
  RETURN NEW;
-END $;
+END $$;
 REVOKE ALL ON FUNCTION public.require_application_agreement() FROM PUBLIC,anon,authenticated;
 GRANT EXECUTE ON FUNCTION public.require_application_agreement() TO service_role,supabase_auth_admin;
 CREATE TRIGGER require_application_agreement_before_profile_change BEFORE INSERT OR UPDATE ON public.profiles
