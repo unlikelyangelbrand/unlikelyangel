@@ -529,29 +529,17 @@
       }
 
       if (status === 'approved' && role === 'administrator') {
-        signOutBtn.style.display = 'inline-block';
-        setStatus(
-          'success',
-          'Administrator login successful. Your account is verified and approved. Dashboard access will be connected in an upcoming phase.'
-        );
+        window.location.replace('ambassador-admin.html');
         return;
       }
 
       if (status === 'approved' && role === 'ambassador') {
-        signOutBtn.style.display = 'inline-block';
-        setStatus(
-          'success',
-          'Ambassador login successful. Your account is verified and approved. Dashboard access will be connected in an upcoming phase.'
-        );
+        window.location.replace('ambassador-dashboard.html');
         return;
       }
 
       if (status === 'pending' && role === 'ambassador') {
-        signOutBtn.style.display = 'inline-block';
-        setStatus(
-          'warning',
-          'Your ambassador account is currently pending administrator approval. Please check back once your account has been reviewed.'
-        );
+        window.location.replace('ambassador-apply.html');
         return;
       }
 
