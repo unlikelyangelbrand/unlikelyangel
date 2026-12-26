@@ -82,7 +82,7 @@ $$;
 CREATE FUNCTION portal_reminders_private.run_monthly_reminder()
 RETURNS text LANGUAGE plpgsql SET search_path='' AS $$
 DECLARE local_today date:=(now() AT TIME ZONE 'America/Los_Angeles')::date;
- month_start date:=date_trunc('month',local_today::timestamp)::date;
+ v_month_start date:=date_trunc('month',local_today::timestamp)::date;
  member record;
  send_key text;
  reply extensions.http_response;
@@ -90,28 +90,28 @@ DECLARE local_today date:=(now() AT TIME ZONE 'America/Los_Angeles')::date;
 BEGIN
  IF local_today<date '2027-01-01' OR local_today<>portal_reminders_private.due_date(local_today) THEN RETURN 'not_due'; END IF;
  IF NOT pg_try_advisory_xact_lock(713998321) THEN RETURN 'busy'; END IF;
- IF (SELECT count(*) FROM portal_reminders_private.attempts a WHERE a.month_start=run_monthly_reminder.month_start)>=80 THEN RETURN 'daily_safety_cap'; END IF;
+ IF (SELECT count(*) FROM portal_reminders_private.attempts a WHERE a.month_start=v_month_start)>=80 THEN RETURN 'daily_safety_cap'; END IF;
  SELECT c.* INTO member FROM portal_reminders_private.candidates(local_today) c WHERE NOT EXISTS
- (SELECT 1 FROM portal_reminders_private.attempts a WHERE a.user_id=c.user_id AND a.month_start=run_monthly_reminder.month_start) ORDER BY c.user_id LIMIT 1;
+ (SELECT 1 FROM portal_reminders_private.attempts a WHERE a.user_id=c.user_id AND a.month_start=v_month_start) ORDER BY c.user_id LIMIT 1;
  IF NOT FOUND THEN RETURN 'no_eligible_reminders'; END IF;
  SELECT decrypted_secret INTO send_key FROM vault.decrypted_secrets WHERE name='ua_monthly_reminder_resend';
  IF send_key IS NULL OR length(send_key)<20 THEN RAISE EXCEPTION 'Reminder credential unavailable'; END IF;
  INSERT INTO portal_reminders_private.attempts(user_id,month_start,missing_feed,missing_story,status)
- VALUES(member.user_id,month_start,member.missing_feed,member.missing_story,'sending');
+ VALUES(member.user_id,v_month_start,member.missing_feed,member.missing_story,'sending');
  BEGIN
   SELECT * INTO reply FROM extensions.http(ROW('POST','https://api.resend.com/emails',
-      ARRAY[extensions.http_header('Authorization','Bearer '||send_key),extensions.http_header('Idempotency-Key','ua-monthly-reminder/'||month_start::text||'/'||member.user_id::text)],'application/json',
+      ARRAY[extensions.http_header('Authorization','Bearer '||send_key),extensions.http_header('Idempotency-Key','ua-monthly-reminder/'||v_month_start::text||'/'||member.user_id::text)],'application/json',
       portal_reminders_private.send_payload(member.email,member.first_name,member.missing_feed,member.missing_story)::text)::extensions.http_request);
   IF reply.status BETWEEN 200 AND 299 THEN
    BEGIN provider_email_id:=reply.content::jsonb->>'id'; EXCEPTION WHEN OTHERS THEN provider_email_id:=NULL; END;
-   UPDATE portal_reminders_private.attempts a SET status='accepted',provider_status=reply.status,provider_id=provider_email_id WHERE a.user_id=member.user_id AND a.month_start=run_monthly_reminder.month_start;
+   UPDATE portal_reminders_private.attempts a SET status='accepted',provider_status=reply.status,provider_id=provider_email_id WHERE a.user_id=member.user_id AND a.month_start=v_month_start;
    RETURN 'accepted';
   ELSE
-   UPDATE portal_reminders_private.attempts a SET status='rejected',provider_status=reply.status WHERE a.user_id=member.user_id AND a.month_start=run_monthly_reminder.month_start;
+   UPDATE portal_reminders_private.attempts a SET status='rejected',provider_status=reply.status WHERE a.user_id=member.user_id AND a.month_start=v_month_start;
    RETURN 'provider_rejected';
   END IF;
  EXCEPTION WHEN OTHERS THEN
-  UPDATE portal_reminders_private.attempts a SET status='uncertain' WHERE a.user_id=member.user_id AND a.month_start=run_monthly_reminder.month_start;
+  UPDATE portal_reminders_private.attempts a SET status='uncertain' WHERE a.user_id=member.user_id AND a.month_start=v_month_start;
   RETURN 'delivery_uncertain';
  END;
 END
