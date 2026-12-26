@@ -438,15 +438,16 @@
 
     function handlePlaceholderClick(actionType) {
       if (actionType === 'apply') {
+        if (Date.now() >= Date.parse('2027-01-01T00:00:00-08:00')) {
+          window.location.href = 'ambassador-apply.html';
+          return;
+        }
         const applyStatusEl = document.getElementById('apply-placeholder-status');
         if (applyStatusEl) {
-          applyStatusEl.textContent = '2027 Ambassador applications open with the January 1, 2027 launch (Phase 1A placeholder).';
+          applyStatusEl.textContent = '2027 Ambassador applications open January 1, 2027 at midnight Pacific Time.';
         }
       } else if (actionType === 'login') {
-        const loginStatusEl = document.getElementById('login-placeholder-status');
-        if (loginStatusEl) {
-          loginStatusEl.textContent = 'Ambassador portal login will be connected in a later phase (Phase 1A placeholder).';
-        }
+        window.location.href = 'ambassador-login.html';
       }
     }
   </script>
