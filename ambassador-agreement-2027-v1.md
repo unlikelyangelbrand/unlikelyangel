@@ -44,4 +44,4 @@ There is no six-month trial or fixed expiration. Either party may end participat
 
 ## 11. Agreement and contact
 
-Activating your account with the affirmative acceptance checkbox constitutes your electronic acceptance of this version. You can save or print a copy for your records. Questions about the program may be directed to Unlikely Angel Brand via info@unlikelyangelbrand.com.
+Activating your account with the affirmative acceptance checkbox constitutes your electronic acceptance of this version. You can save or print a copy for your records. Questions about the program may be directed to Unlikely Angel Brand via unlikelyangelbrand@gmail.com.
