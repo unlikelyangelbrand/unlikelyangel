@@ -13,3 +13,6 @@ nav a{font-size:12px;letter-spacing:2px;text-decoration:none;text-transform:uppe
 
 /* Use flex stretch rather than percentage sizing for Safari's native date control. */
 .form-grid input[type=date]{box-sizing:border-box!important;align-self:stretch;width:auto;max-width:100%;min-width:0;padding:10px 0;-webkit-appearance:none;appearance:none} .form-grid input[type=date]::-webkit-date-and-time-value{width:auto;min-width:0;margin:0;text-align:center}
+
+/* Month picker follows the verified responsive date control sizing. */
+.form-grid input[type=month]{display:block;box-sizing:border-box!important;align-self:stretch;width:auto;max-width:100%;min-width:0;padding:10px 0;-webkit-appearance:none;appearance:none}.form-grid input[type=month]::-webkit-date-and-time-value{width:auto;min-width:0;margin:0;text-align:center}
