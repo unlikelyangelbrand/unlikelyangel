@@ -25,7 +25,7 @@ CREATE UNIQUE INDEX preview_purchases_active_variant_idx ON public.ambassador_pr
 ALTER TABLE public.ambassador_preview_purchases ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.ambassador_preview_purchases FROM PUBLIC,anon,authenticated;
 GRANT SELECT ON public.ambassador_preview_purchases TO authenticated;
-GRANT INSERT(id,user_id,item_id,size_label,color_label,quantity),UPDATE(status,payment_url,admin_note) ON public.ambassador_preview_purchases TO authenticated;
+GRANT INSERT(id,user_id,item_id,unit_cents,size_label,color_label,quantity),UPDATE(status,payment_url,admin_note) ON public.ambassador_preview_purchases TO authenticated;
 CREATE POLICY purchase_member_or_admin_read ON public.ambassador_preview_purchases FOR SELECT TO authenticated USING(
  (SELECT public.is_active_administrator()) OR
  (user_id=(SELECT auth.uid()) AND EXISTS(SELECT 1 FROM public.profiles p WHERE p.id=(SELECT auth.uid()) AND p.role='ambassador' AND p.status='approved')));
@@ -50,6 +50,7 @@ BEGIN
   IF (SELECT count(*) FROM public.ambassador_preview_purchases p WHERE p.user_id=NEW.user_id AND p.created_at>=now()-interval '24 hours')>=10 THEN RAISE EXCEPTION 'Daily request limit reached'; END IF;
   SELECT * INTO item FROM public.ambassador_preview_items WHERE id=NEW.item_id AND status='published' AND requests_open AND exclusive_cents IS NOT NULL FOR SHARE;
   IF NOT FOUND THEN RAISE EXCEPTION 'This exclusive item is not currently accepting purchase requests'; END IF;
+  IF NEW.unit_cents IS DISTINCT FROM item.exclusive_cents THEN RAISE EXCEPTION 'Exclusive price changed; refresh and review the new price'; END IF;
   NEW.item_title:=item.title; NEW.unit_cents:=item.exclusive_cents; NEW.status:='pending'; NEW.payment_url:=NULL; NEW.admin_note:='';
   NEW.size_label:=btrim(NEW.size_label); NEW.color_label:=btrim(NEW.color_label);
   NEW.created_at:=now(); NEW.updated_at:=now();
