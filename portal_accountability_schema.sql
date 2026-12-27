@@ -8,10 +8,10 @@ CREATE TABLE public.ambassador_strikes (
   strike_number smallint NOT NULL CHECK (strike_number BETWEEN 1 AND 3),
   reason text NOT NULL CHECK (char_length(btrim(reason)) BETWEEN 10 AND 1000),
   created_at timestamptz NOT NULL DEFAULT now(),
-  issued_by uuid REFERENCES public.profiles(id) ON DELETE SET NULL DEFAULT auth.uid(),
+  issued_by uuid DEFAULT auth.uid(),
   voided_at timestamptz,
   void_reason text CHECK (void_reason IS NULL OR char_length(btrim(void_reason)) BETWEEN 5 AND 500),
-  voided_by uuid REFERENCES public.profiles(id) ON DELETE SET NULL,
+  voided_by uuid,
   CHECK ((voided_at IS NULL) = (void_reason IS NULL))
 );
 CREATE UNIQUE INDEX ambassador_strikes_one_active_stage ON public.ambassador_strikes(user_id,strike_number) WHERE voided_at IS NULL;
