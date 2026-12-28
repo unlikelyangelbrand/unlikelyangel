@@ -126,16 +126,13 @@
       pointer-events: none;
     }
 
-    .hero { min-height: 90vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.4)), url('ambassador-hero-2027.jpg'); background-size: cover; background-position: center; background-attachment: fixed; padding: 0 20px; }
+    .hero { min-height: 90vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.4)), url('hero.jpg'); background-size: cover; background-position: center; background-attachment: fixed; padding: 0 20px; }
     .hero-logo { width: 100%; max-width: 450px; margin-bottom: 30px; }
     .hero h1 { font-size: clamp(1.8rem, 8vw, 4rem); text-transform: uppercase; margin-bottom: 10px; line-height: 1.1; letter-spacing: -2px; }
     .hero p { font-size: 1.4rem; margin-bottom: 40px; font-style: italic; opacity: 0.9; }
 
     .btn { display: inline-block; padding: 16px 32px; border: 2px solid var(--white); color: var(--white); text-decoration: none; text-transform: uppercase; letter-spacing: 3px; transition: 0.4s; background: transparent; position: relative; z-index: 10000; cursor: pointer; }
     .btn:hover { background: var(--white); color: #000; }
-    .hero .btn-ambassador-hero { margin-top: 14px; max-width: 100%; box-sizing: border-box; background: #f5c400; border-color: #f5c400; color: #050505; text-align: center; font-size: clamp(0.8rem, 3.5vw, 1rem); letter-spacing: 2px; padding: 16px 22px; }
-    .hero .btn-ambassador-hero:hover { background: transparent; color: #f5c400; }
-    .hero .btn-ambassador-hero:focus-visible { outline: 2px solid var(--white); outline-offset: 5px; }
 
     .section-header {
       text-align: center;
@@ -403,6 +400,36 @@
     @media (max-width: 480px) {
       .products { grid-template-columns: 1fr; }
     }
+
+    /* Homepage ambassador spotlight: independent of the original hero. */
+    .ambassador-spotlight {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      grid-template-areas: "photo heading" "photo copy";
+      column-gap: clamp(24px, 5vw, 64px);
+      row-gap: 16px;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: clamp(48px, 7vw, 90px) 20px;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      position: relative;
+      z-index: 100;
+    }
+    .ambassador-spotlight .spotlight-heading { grid-area: heading; align-self: end; min-width: 0; }
+    .ambassador-spotlight .spotlight-kicker { color: #f5c400; font-size: .8rem; letter-spacing: 2px; text-transform: uppercase; margin: 0 0 12px; }
+    .ambassador-spotlight h2 { margin: 0; font-size: clamp(1.65rem, 3.2vw, 2.6rem); line-height: 1.18; text-transform: uppercase; letter-spacing: 2px; overflow-wrap: break-word; }
+    .ambassador-spotlight .spotlight-photo { grid-area: photo; align-self: center; display: block; width: 100%; height: auto; box-sizing: border-box; border: 1px solid rgba(255,255,255,.4); box-shadow: 10px 10px 0 rgba(0,0,0,.7); }
+    .ambassador-spotlight .spotlight-copy { grid-area: copy; min-width: 0; align-self: start; }
+    .ambassador-spotlight .spotlight-copy p { margin: 0 0 16px; }
+    .ambassador-spotlight .spotlight-perks { padding-left: 14px; border-left: 2px solid #f5c400; color: #f5c400; font-size: .95rem; line-height: 1.6; }
+    .ambassador-spotlight .spotlight-cta { background: #f5c400; border-color: #f5c400; color: #050505; box-sizing: border-box; max-width: 100%; text-align: center; font-size: .82rem; letter-spacing: 2px; padding: 15px 22px; }
+    .ambassador-spotlight .spotlight-cta:hover { background: transparent; color: #f5c400; }
+    .ambassador-spotlight .spotlight-cta:focus-visible { outline: 2px solid var(--white); outline-offset: 4px; }
+    @media (max-width: 768px) {
+      .ambassador-spotlight { grid-template-columns: minmax(0,1fr); grid-template-areas: "heading" "photo" "copy"; gap: 20px; text-align: center; }
+      .ambassador-spotlight .spotlight-photo { box-shadow: 6px 6px 0 rgba(0,0,0,.7); }
+      .ambassador-spotlight .spotlight-perks { border-left: none; padding: 0; }
+    }
   </style>
 </head>
 <body>
@@ -428,7 +455,20 @@
     <h1>Be careful who you overlook...</h1>
     <p>They might just be an angel.</p>
     <a class="btn" href="https://www.etsy.com/shop/UnlikelyAngelBrand" target="_blank">Shop Collection</a>
-    <a class="btn btn-ambassador-hero" href="ambassador.html">Join the Ambassador Program</a>
+  </section>
+
+
+  <section id="ambassador-spotlight" class="ambassador-spotlight" aria-labelledby="ambassador-spotlight-heading">
+    <div class="spotlight-heading">
+      <p class="spotlight-kicker">2027 • Applications open nationwide • 18+</p>
+      <h2 id="ambassador-spotlight-heading">Join the Ambassador Program</h2>
+    </div>
+    <img class="spotlight-photo" src="ambassador-hero-2027.jpg" alt="Six people representing Unlikely Angel Brand at a playground" width="1536" height="1024" loading="lazy" decoding="async">
+    <div class="spotlight-copy">
+      <p>Represent Unlikely Angel Brand. Create authentic content, express your individuality, and help shine a light on the overlooked.</p>
+      <p class="spotlight-perks">10% commission on qualifying referrals • Up to 40% off eligible merch • Early access &amp; merchandise rewards</p>
+      <a class="btn spotlight-cta" href="ambassador.html">Learn More &amp; Apply</a>
+    </div>
   </section>
 
   <section id="movement" class="movement-content">
