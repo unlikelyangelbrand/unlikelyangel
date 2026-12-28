@@ -126,13 +126,16 @@
       pointer-events: none;
     }
 
-    .hero { min-height: 90vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.4)), url('hero.jpg'); background-size: cover; background-position: center; background-attachment: fixed; padding: 0 20px; }
+    .hero { min-height: 90vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.4)), url('ambassador-hero-2027.jpg'); background-size: cover; background-position: center; background-attachment: fixed; padding: 0 20px; }
     .hero-logo { width: 100%; max-width: 450px; margin-bottom: 30px; }
     .hero h1 { font-size: clamp(1.8rem, 8vw, 4rem); text-transform: uppercase; margin-bottom: 10px; line-height: 1.1; letter-spacing: -2px; }
     .hero p { font-size: 1.4rem; margin-bottom: 40px; font-style: italic; opacity: 0.9; }
 
     .btn { display: inline-block; padding: 16px 32px; border: 2px solid var(--white); color: var(--white); text-decoration: none; text-transform: uppercase; letter-spacing: 3px; transition: 0.4s; background: transparent; position: relative; z-index: 10000; cursor: pointer; }
     .btn:hover { background: var(--white); color: #000; }
+    .hero .btn-ambassador-hero { margin-top: 14px; max-width: 100%; box-sizing: border-box; background: #f5c400; border-color: #f5c400; color: #050505; text-align: center; font-size: clamp(0.8rem, 3.5vw, 1rem); letter-spacing: 2px; padding: 16px 22px; }
+    .hero .btn-ambassador-hero:hover { background: transparent; color: #f5c400; }
+    .hero .btn-ambassador-hero:focus-visible { outline: 2px solid var(--white); outline-offset: 5px; }
 
     .section-header {
       text-align: center;
@@ -425,6 +428,7 @@
     <h1>Be careful who you overlook...</h1>
     <p>They might just be an angel.</p>
     <a class="btn" href="https://www.etsy.com/shop/UnlikelyAngelBrand" target="_blank">Shop Collection</a>
+    <a class="btn btn-ambassador-hero" href="ambassador.html">Join the Ambassador Program</a>
   </section>
 
   <section id="movement" class="movement-content">
