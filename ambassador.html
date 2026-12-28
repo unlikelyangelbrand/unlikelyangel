@@ -257,6 +257,22 @@
       opacity: 0.9;
     }
 
+    .requirement-details {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      padding-top: 12px;
+    }
+    .requirement-details summary {
+      cursor: pointer;
+      color: var(--gold);
+    }
+    .requirement-details .full-req-box { padding: 18px; min-width: 0; }
+    .requirement-details .full-requirements { margin-top: 14px; }
+    .agreement-link { text-align: center; margin: 20px 0 0; font-size: 0.85rem; }
+    .agreement-link a { color: var(--gold); text-underline-offset: 3px; }
+    .req-box li { overflow-wrap: anywhere; }
+
     .apply-cta-section {
       text-align: center;
     }
@@ -387,6 +403,28 @@
       <div class="req-box">
         <h3>Eligibility</h3>
         <ul>
+          <li>&bull; Ages 18+ nationwide.</li>
+          <li>&bull; No minimum follower count; genuine engagement matters.</li>
+          <li>&bull; Represent UA authentically and align with our mission.</li>
+        </ul>
+      </div>
+
+      <div class="req-box">
+        <h3>Participation Requirements</h3>
+        <ul>
+          <li>&bull; 2 feed posts per month (invite @unlikelyangelbrand as a collaborator).</li>
+          <li>&bull; 4–5 Instagram stories per month.</li>
+          <li>&bull; Show yourself wearing or using real UA merch; no AI-generated promo content.</li>
+          <li>&bull; Local ambassadors: attend at least 80% of applicable events.</li>
+        </ul>
+      </div>
+    </div>
+    <details class="requirement-details">
+      <summary>Read Full Requirements</summary>
+      <div class="requirements-grid full-requirements">
+      <div class="req-box full-req-box">
+        <h3>Eligibility</h3>
+        <ul>
           <li>&bull; Applicants must be at least 18 years old.</li>
           <li>&bull; Alignment with Unlikely Angel Brand's mission of visibility, respect, and community care.</li>
           <li>&bull; No minimum follower count, but genuine audience engagement is required.</li>
@@ -394,7 +432,7 @@
         </ul>
       </div>
 
-      <div class="req-box">
+      <div class="req-box full-req-box">
         <h3>Participation Requirements</h3>
         <ul>
           <li>&bull; Two mandatory monthly feed posts with @unlikelyangelbrand invited as a collaborator.</li>
@@ -404,7 +442,9 @@
           <li>&bull; Local ambassadors must attend at least 80% of applicable UA events.</li>
         </ul>
       </div>
-    </div>
+      </div>
+    </details>
+    <p class="agreement-link"><a href="ambassador-agreement-2027-v1.html">Read the full program agreement</a></p>
   </section>
 
   <section class="program-section apply-cta-section" aria-labelledby="apply-heading">
