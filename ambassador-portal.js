@@ -55,9 +55,43 @@ let galleryTicket=0, galleryObserver=null, galleryURLs=new Set();
 function clearGalleryMedia(){galleryTicket++;galleryObserver?.disconnect();galleryObserver=null;for(const u of galleryURLs)URL.revokeObjectURL(u);galleryURLs.clear();}
 function galleryMessage(message,type=''){const n=$('gallery-notice');if(n){n.textContent=message;n.className='notice '+type;}if(type==='error')say(message,type);}
 function galleryFigure(photo,title,ticket){const fig=document.createElement('figure');fig.className='preview-figure';const placeholder=textEl('p','Loading private photo…','muted');const img=document.createElement('img');img.alt=photo.alt_text||title;img.hidden=true;img.decoding='async';img.loading='lazy';fig.append(placeholder,img);const loadPhoto=async()=>{try{const r=await client.storage.from(GALLERY_BUCKET).download(photo.storage_path);if(r.error||!r.data)throw new Error();if(ticket!==galleryTicket||!fig.isConnected)return;const url=URL.createObjectURL(r.data);galleryURLs.add(url);img.src=url;img.hidden=false;placeholder.hidden=true;}catch{if(ticket===galleryTicket)placeholder.textContent='Photo unavailable. Refresh to try again.';}};fig._loadPreview=loadPhoto;return fig;}
-async function renderGallery(admin){const list=$('preview-list');if(!list)return;clearGalleryMedia();const ticket=galleryTicket;try{const [items,photos]=await Promise.all([rows('ambassador_preview_items','id,title,description,regular_cents,exclusive_cents,release_on,status,requests_open,created_at'),rows('ambassador_preview_images','id,item_id,storage_path,alt_text,visible,created_at')]);if(ticket!==galleryTicket)return;if(!items.length){blank(list,admin?'No previews yet. Add a product and its photos below.':'No sneak peeks yet. Check back for exclusive early looks.');await renderPurchaseRequests(admin);return;}list.replaceChildren();const pending=[];for(const item of items){const card=record(list,item.title,admin?item.status:'Angel exclusive');if(item.description)card.append(textEl('p',item.description));if(item.regular_cents)info(card,'Regular price',usd(item.regular_cents));if(item.exclusive_cents)card.append(textEl('p','Exclusive price: '+usd(item.exclusive_cents),'preview-price'));else if(!admin)card.append(textEl('p','Exclusive price coming soon.','muted'));if(item.release_on)info(card,'Planned release',new Date(item.release_on+'T12:00:00Z').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}));const grid=document.createElement('div');grid.className='preview-grid';for(const photo of photos.filter(x=>x.item_id===item.id&&(admin||x.visible))){const fig=galleryFigure(photo,item.title,ticket);if(admin){const a=actions(fig);if(!photo.visible)fig.append(textEl('p','Hidden from ambassadors','muted'));action(a,photo.visible?'Hide photo':'Show photo',()=>changePreviewImage(photo));}grid.append(fig);pending.push(fig);}if(grid.childElementCount)card.append(grid);else if(admin)card.append(textEl('p','No photos added yet.','muted'));if(admin){const a=actions(card);action(a,'Edit / add photos',()=>editPreview(item));if(item.status!=='published')action(a,'Publish preview',()=>changePreviewStatus(item,'published'));if(item.status==='published')action(a,'Hide preview',()=>changePreviewStatus(item,'draft'));if(item.status!=='archived')action(a,'Archive',()=>changePreviewStatus(item,'archived'));else action(a,'Restore draft',()=>changePreviewStatus(item,'draft'));info(card,'Purchase requests',item.requests_open?'Enabled when published':'Closed');}else if(item.requests_open&&item.exclusive_cents)appendPurchaseForm(card,item);}
-if('IntersectionObserver'in window){galleryObserver=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){galleryObserver?.unobserve(e.target);void e.target._loadPreview();}},{rootMargin:'200px'});for(const el of pending)galleryObserver.observe(el);}else for(const el of pending)void el._loadPreview();await renderPurchaseRequests(admin);
-}catch{if(ticket===galleryTicket)blank(list,'Unable to load private previews. Refresh to try again.');}}
+async function renderGallery(admin){
+  const list=$('preview-list');if(!list)return;clearGalleryMedia();const ticket=galleryTicket;
+  try{
+    const [items,photos]=await Promise.all([rows('ambassador_preview_items','id,title,description,regular_cents,exclusive_cents,release_on,status,requests_open,created_at'),rows('ambassador_preview_images','id,item_id,storage_path,alt_text,visible,created_at')]);if(ticket!==galleryTicket)return;
+    if(!items.length){blank(list,admin?'No previews yet. Add a product and its photos below.':'No sneak peeks yet. Check back for exclusive early looks.');await renderPurchaseRequests(admin);return;}
+    list.replaceChildren();const pending=[];
+    for(const item of items){
+      const card=record(list,item.title,admin?item.status:'Angel exclusive');
+      const visiblePhotos=photos.filter(x=>x.item_id===item.id&&(admin||x.visible));
+      const isPicasso=item.title.startsWith('Picasso Line');
+      const collapsed=!admin&&visiblePhotos.length>1;
+      let body=card, restPhotos=visiblePhotos;
+      if(collapsed){
+        const coverPhoto=(isPicasso&&visiblePhotos.find(x=>x.alt_text==='Purple Picasso graphic crewneck'))||visiblePhotos[0];
+        const cover=galleryFigure(coverPhoto,item.title,ticket);cover.classList.add('preview-cover');card.append(cover);pending.push(cover);
+        restPhotos=visiblePhotos.filter(x=>x.id!==coverPhoto.id);
+        const details=document.createElement('details');details.className='purchase-inline preview-collection';details.append(textEl('summary',(isPicasso?'View Picasso Collection':'View collection')+' • '+restPhotos.length+' more '+(restPhotos.length===1?'photo':'photos')));card.append(details);body=document.createElement('div');body.className='preview-collection-body';details.append(body);
+      }
+      if(item.description)body.append(textEl('p',item.description));
+      if(item.regular_cents)info(body,'Regular price',usd(item.regular_cents));
+      if(item.exclusive_cents)body.append(textEl('p','Exclusive price: '+usd(item.exclusive_cents),'preview-price'));
+      else if(!admin)body.append(textEl('p','Final price to be confirmed.','muted'));
+      if(item.release_on)info(body,'Planned release',new Date(item.release_on+'T12:00:00Z').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}));
+      const grid=document.createElement('div');grid.className='preview-grid';
+      for(const photo of restPhotos){
+        const fig=galleryFigure(photo,item.title,ticket);
+        if(admin){const a=actions(fig);if(!photo.visible)fig.append(textEl('p','Hidden from ambassadors','muted'));action(a,photo.visible?'Hide photo':'Show photo',()=>changePreviewImage(photo));}
+        grid.append(fig);pending.push(fig);
+      }
+      if(grid.childElementCount)body.append(grid);else if(admin)body.append(textEl('p','No photos added yet.','muted'));
+      if(admin){const a=actions(card);action(a,'Edit / add photos',()=>editPreview(item));if(item.status!=='published')action(a,'Publish preview',()=>changePreviewStatus(item,'published'));if(item.status==='published')action(a,'Hide preview',()=>changePreviewStatus(item,'draft'));if(item.status!=='archived')action(a,'Archive',()=>changePreviewStatus(item,'archived'));else action(a,'Restore draft',()=>changePreviewStatus(item,'draft'));info(card,'Purchase requests',item.requests_open?'Enabled when published':'Closed');}
+      else if(item.requests_open&&item.exclusive_cents)appendPurchaseForm(body,item);
+      else if(isPicasso&&item.exclusive_cents==null){const contact=textEl('a','Request a Price','button secondary');contact.href='mailto:info@unlikelyangelbrand.com?subject='+encodeURIComponent('Angel Exclusive price request: '+item.title)+'&body='+encodeURIComponent('Hi Unlikely Angel Brand,\n\nI would like to request pricing for the following item from '+item.title+':\n\nPiece / style:\nSize:\nColor:\nQuantity:\n\nThank you!');body.append(contact);}
+    }
+    if('IntersectionObserver'in window){galleryObserver=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){galleryObserver?.unobserve(e.target);void e.target._loadPreview();}},{rootMargin:'200px'});for(const el of pending)galleryObserver.observe(el);}else for(const el of pending)void el._loadPreview();await renderPurchaseRequests(admin);
+  }catch{if(ticket===galleryTicket)blank(list,'Unable to load private previews. Refresh to try again.');}
+}
 
 const PURCHASE_FIELDS='id,user_id,item_id,item_title,unit_cents,size_label,color_label,quantity,status,payment_url,admin_note,created_at,updated_at';
 const PURCHASE_LABELS={pending:'Awaiting availability',approved:'Ready for payment',declined:'Declined',cancelled:'Cancelled',paid:'Payment confirmed',fulfilled:'Fulfilled'};
