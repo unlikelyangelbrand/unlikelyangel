@@ -430,6 +430,27 @@
       .ambassador-spotlight .spotlight-photo { box-shadow: 6px 6px 0 rgba(0,0,0,.7); }
       .ambassador-spotlight .spotlight-perks { border-left: none; padding: 0; }
     }
+  
+    .newsletter-section{position:relative;z-index:1001;max-width:720px;margin:64px auto 0;padding:34px 30px;border:1px solid rgba(255,255,255,.35);box-sizing:border-box;background:rgba(5,5,5,.92);text-align:center}
+    .newsletter-section h2{margin:8px 0 12px;font-size:clamp(1.5rem,4vw,2rem);letter-spacing:2px;text-transform:uppercase}
+    .newsletter-kicker{color:#f5c400;text-transform:uppercase;font-size:.78rem;letter-spacing:2px}
+    .newsletter-section p{line-height:1.6}
+    .newsletter-section form{max-width:480px;margin:20px auto 0;text-align:left}
+    .newsletter-section label,.newsletter-section legend{font-size:.9rem;line-height:1.5}
+    .newsletter-section input[type=email]{display:block;width:100%;box-sizing:border-box;padding:13px 14px;margin:6px 0 16px;border:1px solid #aaa;background:#171717;color:#f5f5f5;font:inherit;font-size:1rem;cursor:text}
+    .newsletter-section fieldset{border:0;padding:0;margin:0 0 14px;min-width:0}
+    .newsletter-section legend{color:#f5c400;margin-bottom:6px}
+    .newsletter-choices{display:flex;flex-wrap:wrap;gap:10px 20px}
+    .newsletter-choices label{display:flex;align-items:center;gap:8px;cursor:pointer}
+    .newsletter-choices input{accent-color:#f5c400;width:18px;height:18px}
+    .newsletter-section .newsletter-consent{font-size:.78rem;color:#ddd;line-height:1.5;margin:8px 0 14px}
+    .newsletter-section .newsletter-cta{display:block;width:100%;margin:0;background:#f5c400;border:1px solid #f5c400;color:#050505;font:inherit;font-weight:bold;letter-spacing:2px;padding:14px;cursor:pointer;box-sizing:border-box}
+    .newsletter-section .newsletter-cta:disabled{opacity:.62;cursor:wait}
+    .newsletter-section .newsletter-cta:focus-visible,.newsletter-section input:focus-visible{outline:2px solid #f5c400;outline-offset:3px}
+    .newsletter-section .newsletter-status{font-size:.88rem;margin-top:10px;text-align:center;color:#f5c400}
+    .newsletter-trap{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+    @media(max-width:768px){.newsletter-section{margin:38px 18px 0;padding:24px 18px}.newsletter-section .newsletter-choices{flex-direction:column;gap:8px}}
+
   </style>
 </head>
 <body>
@@ -684,11 +705,35 @@
     </div>
   </div>
 
+
+  <section id="email-updates" class="newsletter-section" aria-labelledby="newsletter-heading">
+    <div class="newsletter-kicker">Stay connected</div>
+    <h2 id="newsletter-heading">Be in the loop.</h2>
+    <p>Be the first to hear about new drops and upcoming community outreach events.</p>
+    <form id="ua-newsletter-form">
+      <label for="ua-newsletter-email">Email address</label>
+      <input type="email" id="ua-newsletter-email" name="email" maxlength="254" autocomplete="email" placeholder="you@example.com" required>
+      <fieldset>
+        <legend>What would you like to hear about?</legend>
+        <div class="newsletter-choices">
+          <label><input type="checkbox" name="drops"> New drops</label>
+          <label><input type="checkbox" name="events"> Outreach &amp; events</label>
+        </div>
+      </fieldset>
+      <div class="newsletter-trap" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <p class="newsletter-consent">By choosing your updates and subscribing, you agree to receive occasional emails from Unlikely Angel Brand via Resend. Confirm your email to join. Unsubscribe at any time. Questions? <a href="mailto:info@unlikelyangelbrand.com">Contact us.</a></p>
+      <button class="newsletter-cta" type="submit">JOIN THE EMAIL LIST</button>
+      <p class="newsletter-status" role="status" aria-live="polite" hidden></p>
+    </form>
+    <script src="newsletter.js?v=2027-1" defer></script>
+  </section>
+
   <footer>
     <div class="social-links">
       <a href="https://www.instagram.com/unlikelyangelbrand/" target="_blank">INSTAGRAM</a>
       <a href="https://www.tiktok.com/@unlikelyangelbrand" target="_blank">TIKTOK</a>
       <a href="mailto:unlikelyangelbrand@gmail.com">CONTACT</a>
+      <a href="#email-updates">EMAIL UPDATES</a>
     </div>
     <div class="copyright">&copy; 2026 UNLIKELY ANGEL BRAND.</div>
   </footer>
