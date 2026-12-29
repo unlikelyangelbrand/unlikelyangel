@@ -240,7 +240,7 @@ async function renderMemberReferral(){
     if(result.referral_code&&referralCode(result.referral_code)&&result.referral_url===referralURL(result.referral_code)){
       const code=textEl('p','Your follower code: '+result.referral_code);code.className='number';code.style.fontSize='22px';box.append(code);
       const link=safeLink(result.referral_url);if(link){link.textContent='Open your Etsy referral link';box.append(link);}
-      box.append(textEl('p','Share your unique code or shopping link with followers. Earn 10% commission on qualifying referred sales. Your personal discounts are separate.','muted'));
+      box.append(textEl('p','Add your unique shopping link to your social media bio or link-in-bio page, so your followers can easily shop using your code. Earn 10% commission on qualifying referred sales. Your personal discounts are separate.','muted'));
       action(actions(box),'Copy code',async()=>{await navigator.clipboard.writeText(result.referral_code);say('Referral code copied.','success');});
       action(actions(box),'Copy referral link',async()=>{await navigator.clipboard.writeText(result.referral_url);say('Referral link copied.','success');});
     }else box.append(textEl('p','Your referral code has not been assigned. Contact the brand if you need help.','muted'));
