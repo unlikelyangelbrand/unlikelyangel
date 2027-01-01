@@ -28,7 +28,7 @@
     }
     function schedule() {
       clearTimeout(timer);
-      if (running && visible && !hovered && !document.hidden) timer = setTimeout(() => { render(active + 1); schedule(); }, 6500);
+      if (running && visible && !hovered && !document.hidden) timer = setTimeout(() => { render(active + 1); schedule(); }, 4000);
     }
     function stop() { running = false; syncControls(); schedule(); }
     function advance(step) { stop(); render(active + step); }
