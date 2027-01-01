@@ -137,20 +137,63 @@
     .intro-gif-container {
       position: fixed;
       inset: 0;
-      width: 100vw;
+      width: 100%;
+      /* Dynamic viewport height keeps the overlay inside Safari's visible mobile screen. */
       height: 100vh;
+      height: 100svh;
+      height: 100dvh;
       background: #050505;
       display: flex;
       justify-content: center;
       align-items: center;
       z-index: 150000;
       opacity: 1;
-      transition: opacity 1.2s ease;
+      transition: opacity .3s ease;
+      overflow: hidden;
     }
 
     .intro-gif-container.fade-out {
       opacity: 0;
       pointer-events: none;
+    }
+
+    /* Keep the control above the image, inside the visible safe area. */
+    #intro-overlay .ua-intro-skip {
+      position: absolute;
+      z-index: 10;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 112px;
+      min-height: 48px;
+      margin: 0;
+      padding: 10px 16px;
+      right: 18px;
+      right: max(18px, calc(env(safe-area-inset-right, 0px) + 12px));
+      bottom: 18px;
+      bottom: max(18px, calc(env(safe-area-inset-bottom, 0px) + 12px));
+      top: auto;
+      border: 2px solid #f5c400;
+      background: #050505;
+      color: #f5f5f5;
+      font: inherit;
+      font-size: .95rem;
+      line-height: 1.2;
+      white-space: nowrap;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, .7);
+      appearance: none;
+      -webkit-appearance: none;
+      touch-action: manipulation;
+      pointer-events: auto;
+    }
+    @media (max-width: 768px), (pointer: coarse) {
+      #intro-overlay .ua-intro-skip {
+        top: 16px;
+        top: max(16px, calc(env(safe-area-inset-top, 0px) + 12px));
+        bottom: auto;
+        right: 16px;
+        right: max(16px, calc(env(safe-area-inset-right, 0px) + 12px));
+      }
     }
 
     .intro-gif {
@@ -837,7 +880,7 @@
     });
 
     // PLAY-ONCE INTRO OVERLAY
-    const INTRO_DURATION_MS = 14000; // Actual frame duration of IMG_7665.gif (210 frames).
+    const INTRO_DURATION_MS = 8400; // After the face/hoodie reveal and before the separate logo card.
     const introOverlay = document.getElementById('intro-overlay');
     const skipIntroButton = document.getElementById('skip-intro');
     let introTimer;
@@ -861,7 +904,7 @@
       if (fadingIntro) return;
       fadingIntro = true;
       introOverlay.classList.add('fade-out');
-      setTimeout(finishIntro, 1250);
+      setTimeout(finishIntro, 350);
     }
     if (introOverlay && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       introOverlay.hidden = false;
@@ -883,7 +926,7 @@
         introTimer = setTimeout(() => dismissIntro(), INTRO_DURATION_MS);
       }
       if (introGifImg) {
-        // Play the original full 14-second GIF after loading, including the face reveal and end card.
+        // Show the original animation through the face reveal, then skip the separate end card.
         introGifImg.addEventListener('load', startIntroTimer, {once:true});
         introGifImg.addEventListener('error', () => dismissIntro(true), {once:true});
         introLoadTimer = setTimeout(() => dismissIntro(true), 30000);
