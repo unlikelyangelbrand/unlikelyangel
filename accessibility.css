@@ -44,3 +44,14 @@ html:has(:focus-visible) { cursor: auto !important; }
 .ua-intro-skip { position: absolute; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 1; border: 2px solid #f5f5f5; background: #050505; color: #f5f5f5; padding: 12px 18px; font: inherit; cursor: pointer; }
 .ua-accessibility-help { margin-top: 22px; font-size: .85rem; }
 .ua-accessibility-help a { color: #f5f5f5; text-decoration: underline; }
+
+/* Make the first navigation item reachable on narrow, horizontally scrolling menus. */
+@media (max-width: 768px) {
+  nav[aria-label="Main navigation"] { justify-content: flex-start !important; scroll-padding-inline: 14px; }
+  nav[aria-label="Main navigation"] a { display: inline-flex; align-items: center; min-height: 24px; }
+  .social-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 18px; }
+  .social-links a { margin: 0 !important; padding-block: 6px; }
+  main a[href^="mailto:"], .ua-accessibility-help a { overflow-wrap: anywhere; }
+}
+.ua-privacy-link { margin: 18px auto 0; font-size: .9rem; }
+.ua-privacy-link a { color: #f5c400 !important; text-decoration: underline; }
