@@ -469,19 +469,23 @@
       .product-grid { grid-template-columns: 1fr; }
     }
   </style>
+<link rel="stylesheet" href="accessibility.css?v=2027-1">
 </head>
 <body>
+  <a class="ua-skip-link" href="#main-content">Skip to main content</a>
 
-  <div id="custom-cursor"></div>
+
+  <div id="custom-cursor" aria-hidden="true"></div>
   <div class="announcement-bar">Unlikely Angel Outreach Initiative • Direct Action</div>
 
-  <nav>
+  <nav aria-label="Main navigation">
     <a href="/">Home</a>
     <a href="https://www.etsy.com/shop/UnlikelyAngelBrand" target="_blank">Shop</a>
     <a href="/outreach" class="aau-glow-link">Outreach</a>
     <a href="https://unlikelyangelproductions.mypixieset.com/" target="_blank" rel="noopener noreferrer">Productions</a>
     <a href="mailto:outreach@unlikelyangelbrand.com">Contact</a>
   </nav>
+  <main id="main-content" tabindex="-1">
 
   <!-- TOP COMBINED ANGELS AMONG US RECAP SECTION -->
   <section class="top-recap-banner" aria-label="Angels Among Us Recap">
@@ -646,6 +650,7 @@
     </div>
   </section>
 
+  </main>
   <footer>
     <div class="social-links">
       <a href="https://www.instagram.com/unlikelyangelbrand/" target="_blank">INSTAGRAM</a>
