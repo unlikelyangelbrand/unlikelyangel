@@ -841,6 +841,7 @@
     const introOverlay = document.getElementById('intro-overlay');
     const skipIntroButton = document.getElementById('skip-intro');
     let introTimer;
+    let introLoadTimer;
     let fadingIntro = false;
     const introBackground = [...document.body.children].filter(el => el !== introOverlay && el.tagName !== 'SCRIPT');
     const setIntroBackgroundInert = value => introBackground.forEach(el => { el.inert = value; });
@@ -854,6 +855,7 @@
     }
     function dismissIntro(immediate = false) {
       clearTimeout(introTimer);
+      clearTimeout(introLoadTimer);
       if (!introOverlay || !introOverlay.isConnected) return;
       if (immediate) return finishIntro();
       if (fadingIntro) return;
@@ -875,8 +877,20 @@
       const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
       motionPreference.addEventListener('change', event => { if (event.matches) dismissIntro(true); });
       const introGifImg = document.getElementById('intro-gif-img');
-      if (introGifImg) introGifImg.src = introGifImg.getAttribute('src').split('?')[0] + '?t=' + Date.now();
-      introTimer = setTimeout(() => dismissIntro(), INTRO_DURATION_MS);
+      function startIntroTimer() {
+        if (!introOverlay.isConnected || fadingIntro || introTimer !== undefined) return;
+        clearTimeout(introLoadTimer);
+        introTimer = setTimeout(() => dismissIntro(), INTRO_DURATION_MS);
+      }
+      if (introGifImg) {
+        // Keep the original full six seconds after the GIF has loaded, not while downloading it.
+        introGifImg.addEventListener('load', startIntroTimer, {once:true});
+        introGifImg.addEventListener('error', () => dismissIntro(true), {once:true});
+        introLoadTimer = setTimeout(() => dismissIntro(true), 30000);
+        introGifImg.src = introGifImg.getAttribute('src').split('?')[0] + '?t=' + Date.now();
+      } else {
+        dismissIntro(true);
+      }
     } else if (introOverlay) {
       introOverlay.remove();
     }
