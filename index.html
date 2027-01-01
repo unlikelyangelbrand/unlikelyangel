@@ -487,6 +487,8 @@
 
   </style>
 <link rel="stylesheet" href="accessibility.css?v=2027-1">
+<link rel="stylesheet" href="product-carousel.css?v=2027-1">
+<script src="product-carousel.js?v=2027-1" defer></script>
 </head>
 <body>
   <a class="ua-skip-link" href="#main-content">Skip to main content</a>
@@ -554,50 +556,57 @@
     <div class="image-box outreach-box-fix"><img src="outreach.JPG" alt="Unlikely Angel Outreach"></div>
   </section>
 
-  <div class="section-header">
+  <div class="section-header ua-merch-heading">
     <h2>Support Our Outreach Efforts</h2>
     <p>50% of the proceeds from the Angels Among Us collection go directly toward our outreach efforts across Los Angeles County.</p>
   </div>
 
-  <section id="products" class="products">
-    
-    <!-- ITEM 1: WHITE TEE -->
-    <div class="product">
-      <div>
-        <img src="IMG_1856.png" alt="Angels Among Us Cotton T-Shirt White">
-        <p>Cotton T-Shirt (White)</p>
+  <div class="ua-product-carousel" id="products" data-product-carousel role="region" aria-roledescription="carousel" aria-label="Angels Among Us merchandise">
+      <div class="ua-carousel-controls" hidden>
+        <button type="button" class="ua-carousel-rotation" aria-label="Pause automatic product rotation">Pause</button>
+        <button type="button" class="ua-carousel-prev" aria-label="Previous product"><span aria-hidden="true">&#8249;</span></button>
+        <span class="ua-carousel-status" role="status" aria-live="off" aria-atomic="true"><span class="ua-carousel-counter">1 / 4</span><span class="ua-carousel-sr">: Cotton T-Shirt (White)</span></span>
+        <button type="button" class="ua-carousel-next" aria-label="Next product"><span aria-hidden="true">&#8250;</span></button>
       </div>
-      <a class="btn" href="https://www.etsy.com/listing/4589322803/angels-among-us-cotton-t-shirt-white" target="_blank">Shop on Etsy</a>
-    </div>
-
-    <!-- ITEM 2: GREY HOODIE -->
-    <div class="product">
-      <div>
-        <img src="IMG_1872.png" alt="Angels Among Us Fleece Hoodie Black">
-        <p>Fleece Hoodie</p>
+      <div class="ua-carousel-slides">
+        <article class="ua-carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 4: Cotton T-Shirt (White)" data-product-name="Cotton T-Shirt (White)">
+          <a class="ua-carousel-item" href="https://www.etsy.com/listing/4589322803/angels-among-us-cotton-t-shirt-white" target="_blank" rel="noopener noreferrer" aria-label="Shop Cotton T-Shirt (White) on Etsy (opens in a new tab)">
+            <img src="IMG_1856.png" alt="Angels Among Us Cotton T-Shirt White" loading="lazy" decoding="async" draggable="false">
+            <div class="ua-carousel-copy">
+              <p class="ua-carousel-name">Cotton T-Shirt (White)</p>
+              <span class="ua-carousel-cta">Shop on Etsy</span>
+            </div>
+          </a>
+        </article>
+        <article class="ua-carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 4: Fleece Hoodie" data-product-name="Fleece Hoodie">
+          <a class="ua-carousel-item" href="https://www.etsy.com/listing/4589324225/angels-among-us-fleece-hoodie-black" target="_blank" rel="noopener noreferrer" aria-label="Shop Fleece Hoodie on Etsy (opens in a new tab)">
+            <img src="IMG_1872.png" alt="Angels Among Us Fleece Hoodie Black" loading="lazy" decoding="async" draggable="false">
+            <div class="ua-carousel-copy">
+              <p class="ua-carousel-name">Fleece Hoodie</p>
+              <span class="ua-carousel-cta">Shop on Etsy</span>
+            </div>
+          </a>
+        </article>
+        <article class="ua-carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 4: Embroidered Halo Cap" data-product-name="Embroidered Halo Cap">
+          <a class="ua-carousel-item" href="https://www.etsy.com/listing/4589337424/angels-among-us-cap-embroidered-halo" target="_blank" rel="noopener noreferrer" aria-label="Shop Embroidered Halo Cap on Etsy (opens in a new tab)">
+            <img src="il_1588xN.8677712841_fl2p.jpg.webp" alt="Angels Among Us Cap Embroidered Halo" loading="lazy" decoding="async" draggable="false">
+            <div class="ua-carousel-copy">
+              <p class="ua-carousel-name">Embroidered Halo Cap</p>
+              <span class="ua-carousel-cta">Shop on Etsy</span>
+            </div>
+          </a>
+        </article>
+        <article class="ua-carousel-slide" role="group" aria-roledescription="slide" aria-label="4 of 4: Halo Tote Bag" data-product-name="Halo Tote Bag">
+          <a class="ua-carousel-item" href="https://www.etsy.com/listing/4589332503/angels-among-us-tote-bag-red-halo-stick" target="_blank" rel="noopener noreferrer" aria-label="Shop Halo Tote Bag on Etsy (opens in a new tab)">
+            <img src="IMG_2416.jpeg" alt="Angels Among Us Tote Bag Red" loading="lazy" decoding="async" draggable="false">
+            <div class="ua-carousel-copy">
+              <p class="ua-carousel-name">Halo Tote Bag</p>
+              <span class="ua-carousel-cta">Shop on Etsy</span>
+            </div>
+          </a>
+        </article>
       </div>
-      <a class="btn" href="https://www.etsy.com/listing/4589324225/angels-among-us-fleece-hoodie-black" target="_blank">Shop on Etsy</a>
     </div>
-
-    <!-- ITEM 3: HAT -->
-    <div class="product">
-      <div>
-        <img src="il_1588xN.8677712841_fl2p.jpg.webp" alt="Angels Among Us Cap Embroidered Halo">
-        <p>Embroidered Halo Cap</p>
-      </div>
-      <a class="btn" href="https://www.etsy.com/listing/4589337424/angels-among-us-cap-embroidered-halo" target="_blank">Shop on Etsy</a>
-    </div>
-
-    <!-- ITEM 4: TOTE BAG -->
-    <div class="product">
-      <div>
-        <img src="IMG_2416.jpeg" alt="Angels Among Us Tote Bag Red">
-        <p>Halo Tote Bag</p>
-      </div>
-      <a class="btn" href="https://www.etsy.com/listing/4589332503/angels-among-us-tote-bag-red-halo-stick" target="_blank">Shop on Etsy</a>
-    </div>
-
-  </section>
 
   <section id="visionary" class="founder-section">
     <div class="image-box" id="visionary-box">
