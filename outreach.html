@@ -10,8 +10,9 @@
   
   <meta property="og:title" content="Outreach & Angels Among Us | Unlikely Angel Brand">
   <meta property="og:description" content="Be careful who you overlook... they might just be an angel. Support our outreach efforts.">
-  <meta property="og:image" content="Angels-Among-Us-Poster.png"> 
+  <meta property="og:image" content="https://unlikelyangelbrand.com/Angels-Among-Us-Poster.png"> 
   <meta property="og:url" content="https://unlikelyangelbrand.com/outreach">
+  <link rel="canonical" href="https://unlikelyangelbrand.com/outreach">
 
   <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
   
@@ -469,7 +470,9 @@
       .product-grid { grid-template-columns: 1fr; }
     }
   </style>
-<link rel="stylesheet" href="accessibility.css?v=2027-1">
+<link rel="stylesheet" href="accessibility.css?v=2027-1b">
+<link rel="stylesheet" href="video-privacy.css?v=2027-1">
+<script src="video-privacy.js?v=2027-1" defer></script>
 <link rel="stylesheet" href="product-carousel.css?v=2027-1b">
 <script src="product-carousel.js?v=2027-1" defer></script>
 </head>
@@ -482,7 +485,7 @@
 
   <nav aria-label="Main navigation">
     <a href="/">Home</a>
-    <a href="https://www.etsy.com/shop/UnlikelyAngelBrand" target="_blank">Shop</a>
+    <a href="https://www.etsy.com/shop/UnlikelyAngelBrand" target="_blank" rel="noopener noreferrer">Shop</a>
     <a href="/outreach" class="aau-glow-link">Outreach</a>
     <a href="https://unlikelyangelproductions.mypixieset.com/" target="_blank" rel="noopener noreferrer">Productions</a>
     <a href="mailto:outreach@unlikelyangelbrand.com">Contact</a>
@@ -539,8 +542,8 @@
     <div class="recap-footer-meta">December 19, 2026 &bull; Skid Row, Los Angeles (San Julian Park)</div>
 
     <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
-      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeqKFv8IM120MVBzkN7gejEChx1Q4Hv1Bb2xoBsmWTH0gxKow/viewform" target="_blank" style="border-color: var(--gold); color: var(--gold); padding: 14px 28px; font-size: 0.85rem;">Volunteer for Future Events</a>
-      <a class="btn" href="https://gofund.me/e01de7e1e" target="_blank" style="padding: 14px 28px; font-size: 0.85rem;">Support Ongoing Outreach</a>
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeqKFv8IM120MVBzkN7gejEChx1Q4Hv1Bb2xoBsmWTH0gxKow/viewform" target="_blank" rel="noopener noreferrer" style="border-color: var(--gold); color: var(--gold); padding: 14px 28px; font-size: 0.85rem;">Volunteer for Future Events</a>
+      <a class="btn" href="https://gofund.me/e01de7e1e" target="_blank" rel="noopener noreferrer" style="padding: 14px 28px; font-size: 0.85rem;">Support Ongoing Outreach</a>
     </div>
   </section>
 
@@ -548,21 +551,20 @@
     <h1>Human Connection First</h1>
     <p>"Fashion is our medium, but human connection is our mission. We believe that everyone deserves to be seen."</p>
     <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
-      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeqKFv8IM120MVBzkN7gejEChx1Q4Hv1Bb2xoBsmWTH0gxKow/viewform" target="_blank" style="border-color: var(--gold); color: var(--gold);">Volunteer for Future Events</a>
-      <a class="btn" href="https://gofund.me/e01de7e1e" target="_blank">Support GoFundMe</a>
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeqKFv8IM120MVBzkN7gejEChx1Q4Hv1Bb2xoBsmWTH0gxKow/viewform" target="_blank" rel="noopener noreferrer" style="border-color: var(--gold); color: var(--gold);">Volunteer for Future Events</a>
+      <a class="btn" href="https://gofund.me/e01de7e1e" target="_blank" rel="noopener noreferrer">Support GoFundMe</a>
     </div>
   </header>
 
   <!-- PAST WORK YOUTUBE VIDEO -->
   <section class="video-section">
     <h2>See Our Work in Action</h2>
-    <div class="video-wrapper">
-      <iframe 
-        src="https://www.youtube.com/embed/xUVOzynAcW4" 
-        title="Unlikely Angel Brand Outreach Day 3 | Venice Beach" 
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-        allowfullscreen>
-      </iframe>
+    <div class="video-wrapper" data-ua-video-id="xUVOzynAcW4" data-ua-video-title="Unlikely Angel Brand Outreach Day 3 | Venice Beach">
+      <div class="ua-video-placeholder">
+        <button type="button" class="ua-video-load" hidden>Load video</button>
+        <p>YouTube may process your data when loaded.</p>
+        <a href="https://www.youtube.com/watch?v=xUVOzynAcW4" target="_blank" rel="noopener noreferrer">Watch on YouTube (opens new tab)</a>
+      </div>
     </div>
   </section>
 
@@ -646,7 +648,7 @@
       Sign up to volunteer for future outreach events, or connect with our team if you'd like to partner on upcoming community wellness days.
     </p>
     <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
-      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeqKFv8IM120MVBzkN7gejEChx1Q4Hv1Bb2xoBsmWTH0gxKow/viewform" target="_blank" style="border-color: var(--gold); color: var(--gold);">Volunteer for Future Events</a>
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeqKFv8IM120MVBzkN7gejEChx1Q4Hv1Bb2xoBsmWTH0gxKow/viewform" target="_blank" rel="noopener noreferrer" style="border-color: var(--gold); color: var(--gold);">Volunteer for Future Events</a>
       <a class="btn" href="mailto:outreach@unlikelyangelbrand.com">Email Outreach Team</a>
     </div>
   </section>
@@ -654,11 +656,13 @@
   </main>
   <footer>
     <div class="social-links">
-      <a href="https://www.instagram.com/unlikelyangelbrand/" target="_blank">INSTAGRAM</a>
-      <a href="https://www.tiktok.com/@unlikelyangelbrand" target="_blank">TIKTOK</a>
+      <a href="https://www.instagram.com/unlikelyangelbrand/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
+      <a href="https://www.tiktok.com/@unlikelyangelbrand" target="_blank" rel="noopener noreferrer">TIKTOK</a>
       <a href="mailto:unlikelyangelbrand@gmail.com">CONTACT</a>
     </div>
     <div class="copyright">&copy; 2026 UNLIKELY ANGEL BRAND.</div>
+    <p class="ua-privacy-link"><a href="/privacy.html">Privacy &amp; Cookies</a></p>
+    <p class="ua-accessibility-help">Need help accessing our website? <a href="mailto:info@unlikelyangelbrand.com?subject=Website%20accessibility">Contact us for accessibility assistance.</a></p>
   </footer>
 
   <script>
