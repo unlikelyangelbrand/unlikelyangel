@@ -358,13 +358,16 @@
       }
     }
   </style>
+<link rel="stylesheet" href="accessibility.css?v=2027-1">
 </head>
 <body>
+  <a class="ua-skip-link" href="#main-content">Skip to main content</a>
 
-  <div id="custom-cursor"></div>
+
+  <div id="custom-cursor" aria-hidden="true"></div>
   <div class="announcement-bar">2027 Ambassador Program • Launches January 1, 2027</div>
 
-  <nav>
+  <nav aria-label="Main navigation">
     <a href="index.html">Home</a>
     <a href="https://www.etsy.com/shop/UnlikelyAngelBrand" target="_blank" rel="noopener noreferrer">Shop</a>
     <a href="outreach.html">Outreach</a>
@@ -373,7 +376,7 @@
     <a href="index.html#faq">FAQs</a>
   </nav>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="login-card" aria-labelledby="login-heading">
       <div class="login-header">
         <div class="launch-tag">Portal Access</div>
