@@ -487,7 +487,9 @@
     @media(max-width:768px){.newsletter-section{margin:38px 18px 0;padding:24px 18px}.newsletter-section .newsletter-choices{flex-direction:column;gap:8px}}
 
   </style>
-<link rel="stylesheet" href="accessibility.css?v=2027-1">
+<link rel="stylesheet" href="accessibility.css?v=2027-1b">
+<link rel="stylesheet" href="video-privacy.css?v=2027-1">
+<script src="video-privacy.js?v=2027-1" defer></script>
 <link rel="stylesheet" href="product-carousel.css?v=2027-1b">
 <script src="product-carousel.js?v=2027-1" defer></script>
 </head>
@@ -500,7 +502,7 @@
 
   <nav aria-label="Main navigation">
     <a href="#">Home</a>
-    <a href="https://www.etsy.com/shop/UnlikelyAngelBrand" target="_blank">Shop</a>
+    <a href="https://www.etsy.com/shop/UnlikelyAngelBrand" target="_blank" rel="noopener">Shop</a>
     <a href="/outreach" class="aau-glow-link">Outreach</a>
     <a href="https://unlikelyangelproductions.mypixieset.com/" target="_blank" rel="noopener noreferrer">Productions</a>
         <a href="ambassador.html">Ambassador</a>
@@ -517,7 +519,7 @@
     <img src="logo.png" class="hero-logo" alt="Unlikely Angel">
     <h1>Be careful who you overlook...</h1>
     <p>They might just be an angel.</p>
-    <a class="btn" href="https://www.etsy.com/shop/UnlikelyAngelBrand" target="_blank">Shop Collection</a>
+    <a class="btn" href="https://www.etsy.com/shop/UnlikelyAngelBrand" target="_blank" rel="noopener">Shop Collection</a>
   </section>
 
 
@@ -546,7 +548,7 @@
       </div>
       
       <div style="margin: 35px 0; text-align: center; width: 100%; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
-        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeqKFv8IM120MVBzkN7gejEChx1Q4Hv1Bb2xoBsmWTH0gxKow/viewform" target="_blank" style="font-size: 0.85rem; padding: 14px 28px; border-color: gold; color: gold; display: inline-block;">Volunteer for Future Events</a>
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeqKFv8IM120MVBzkN7gejEChx1Q4Hv1Bb2xoBsmWTH0gxKow/viewform" target="_blank" rel="noopener noreferrer" style="font-size: 0.85rem; padding: 14px 28px; border-color: gold; color: gold; display: inline-block;">Volunteer for Future Events</a>
         <a class="btn" href="https://unlikelyangelbrand.com/outreach" style="font-size: 0.85rem; padding: 14px 28px; display: inline-block;">View Recap &amp; Outreach</a>
       </div>
 
@@ -616,7 +618,7 @@
       <video id="visionary-video" playsinline controls src="ua promo.mp4" aria-label="Unlikely Angel Brand promo video"></video>
     </div>
     <div class="text-box">
-      <h2><a href="https://linktr.ee/deeintanet" target="_blank" class="visionary-link">Gabby Binion</a></h2>
+      <h2><a href="https://linktr.ee/deeintanet" target="_blank" rel="noopener noreferrer" class="visionary-link">Gabby Binion</a></h2>
       <div style="font-size: 1rem; letter-spacing: 3px; text-transform: uppercase; color: #aaa; margin-bottom: 25px; border-bottom: 1px solid var(--white); display: inline-block; padding-bottom: 5px;">The Visionary</div>
       <p>As a <strong>photographer</strong> and <strong>personal stylist</strong> based in California, my life has always been defined by the visual—finding the perfect frame and the right silhouette.</p>
       <p><strong>Unlikely Angel Brand</strong> is the raw combination of my two greatest loves. I realized that the same creative energy I use to style a client could be used to shine a light on the people society tries to keep out of focus.</p>
@@ -626,15 +628,15 @@
   <section id="articles" class="articles-section">
     <h2>FEATURED ARTICLES</h2>
     <div class="articles-grid">
-      <a href="https://voyagela.com/interview/meet-gabby-binion-of-winnetka" target="_blank" class="article-card">
+      <a href="https://voyagela.com/interview/meet-gabby-binion-of-winnetka" target="_blank" rel="noopener noreferrer" class="article-card">
         <div><div class="article-source">VoyageLA</div><div class="article-title">"Exploring Life & Business with Gabby Binion: A focus on the Winnetka creative scene."</div></div>
         <div class="read-more">Read Full Story</div>
       </a>
-      <a href="https://boldjourney.com/meet-gabby-binion-2/" target="_blank" class="article-card">
+      <a href="https://boldjourney.com/meet-gabby-binion-2/" target="_blank" rel="noopener noreferrer" class="article-card">
         <div><div class="article-source">BoldJourney</div><div class="article-title">"Resilience & Creative Purpose: Navigating the mission behind Unlikely Angel Brand."</div></div>
         <div class="read-more">Read Full Story</div>
       </a>
-      <a href="https://boldjourney.com/meet-gabby-binion/" target="_blank" class="article-card">
+      <a href="https://boldjourney.com/meet-gabby-binion/" target="_blank" rel="noopener noreferrer" class="article-card">
         <div><div class="article-source">BoldJourney</div><div class="article-title">"The Heart of Style: Storytelling through fashion and community."</div></div>
         <div class="read-more">Read Full Story</div>
       </a>
@@ -651,8 +653,12 @@
 
   <section id="story" class="section">
     <h2>OUR STORY</h2>
-    <div class="video-container">
-      <iframe src="https://www.youtube.com/embed/QN9gKIDo7XU" title="Unlikely Angel Brand: Our Story" frameborder="0" allowfullscreen></iframe>
+    <div class="video-container" data-ua-video-id="QN9gKIDo7XU" data-ua-video-title="Unlikely Angel Brand: Our Story">
+      <div class="ua-video-placeholder">
+        <button type="button" class="ua-video-load" hidden>Load video</button>
+        <p>YouTube may process your data when loaded.</p>
+        <a href="https://www.youtube.com/watch?v=QN9gKIDo7XU" target="_blank" rel="noopener noreferrer">Watch on YouTube (opens new tab)</a>
+      </div>
     </div>
   </section>
 
@@ -665,7 +671,7 @@
     <div id="win-message" style="display:none; margin-top: 30px;">
         <h3 style="color: gold; letter-spacing: 4px;">YOU ARE AN ANGEL</h3>
         <p>25 Halos caught. Your 10% discount is applied.</p>
-        <a href="https://unlikelyangelbrand.etsy.com?coupon=ANGEL10" target="_blank" class="btn" style="background: white; color: black; border:none;">Claim Reward on Etsy</a>
+        <a href="https://unlikelyangelbrand.etsy.com?coupon=ANGEL10" target="_blank" rel="noopener" class="btn" style="background: white; color: black; border:none;">Claim Reward on Etsy</a>
     </div>
   </section>
 
@@ -710,52 +716,6 @@
     </div>
   </section>
 
-  <div class="modal-overlay" id="ambassador-modal" role="dialog" aria-modal="true" aria-labelledby="legacy-modal-title" hidden inert onclick="closeAmbassadorModal(event)">
-    <div class="modal-frame">
-      <button type="button" class="modal-close" aria-label="Close ambassador application" onclick="closeAmbassadorModal(event, true)">[ X ]</button>
-      <h3 id="legacy-modal-title" style="padding-right: 40px;">Join the Movement</h3>
-      <p>Ambassador Application — Value isn't defined by numbers.</p>
-      
-      <form action="https://formsubmit.co/info@unlikelyangelbrand.com" method="POST" target="_blank">
-        <input type="hidden" name="_subject" value="New UA Brand Ambassador Application!">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-
-        <div class="form-group">
-          <label for="ambassador-name">Full Name</label>
-          <input type="text" id="ambassador-name" name="name" required placeholder="Typewriter signature...">
-        </div>
-
-        <div class="form-group">
-          <label for="ambassador-email">Email Address</label>
-          <input type="email" id="ambassador-email" name="email" required placeholder="Where we can reach you...">
-        </div>
-
-        <div class="form-group">
-          <label for="ambassador-social">Social Handle / Links</label>
-          <input type="text" id="ambassador-social" name="social_links" required placeholder="@instagram, @tiktok, portfolio...">
-        </div>
-
-        <div class="form-group">
-          <label for="ambassador-why">Why Unlikely Angel?</label>
-          <textarea id="ambassador-why" name="why_unlikely_angel" required placeholder="What parts of our message speak to you directly?"></textarea>
-        </div>
-
-        <div class="form-group">
-          <label for="ambassador-bring">What can you bring to Unlikely Angel?
-            <span>Follower count doesn't define an angel. Tell us about your passion for community outreach, photography, styling, or how you show up for others.</span>
-          </label>
-          <textarea id="ambassador-bring" name="value_brought_to_unlikely_angel" required placeholder="Tell us your raw story and unique skillset..."></textarea>
-        </div>
-
-        <div style="text-align: center; margin-top: 35px;">
-          <button type="submit" class="btn" style="width: 100%;">Submit Application</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-
   <section id="email-updates" class="newsletter-section" aria-labelledby="newsletter-heading">
     <div class="newsletter-kicker">Stay connected</div>
     <h2 id="newsletter-heading">Be in the loop.</h2>
@@ -771,7 +731,7 @@
         </div>
       </fieldset>
       <div class="newsletter-trap" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-      <p class="newsletter-consent">By choosing your updates and subscribing, you agree to receive occasional emails from Unlikely Angel Brand via Resend. Confirm your email to join. Unsubscribe at any time. Questions? <a href="mailto:info@unlikelyangelbrand.com">Contact us.</a></p>
+      <p class="newsletter-consent">By choosing your updates and subscribing, you agree to receive occasional emails from Unlikely Angel Brand via Resend. Confirm your email to join. Unsubscribe at any time. <a href="/privacy.html">Privacy &amp; Cookies</a>. Questions? <a href="mailto:info@unlikelyangelbrand.com">Contact us.</a></p>
       <button class="newsletter-cta" type="submit">JOIN THE EMAIL LIST</button>
       <p class="newsletter-status" role="status" aria-live="polite" hidden></p>
     </form>
@@ -781,13 +741,14 @@
   </main>
   <footer>
     <div class="social-links">
-      <a href="https://www.instagram.com/unlikelyangelbrand/" target="_blank">INSTAGRAM</a>
-      <a href="https://www.tiktok.com/@unlikelyangelbrand" target="_blank">TIKTOK</a>
+      <a href="https://www.instagram.com/unlikelyangelbrand/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
+      <a href="https://www.tiktok.com/@unlikelyangelbrand" target="_blank" rel="noopener noreferrer">TIKTOK</a>
       <a href="mailto:unlikelyangelbrand@gmail.com">CONTACT</a>
       <a href="#email-updates">EMAIL UPDATES</a>
     </div>
     <div class="copyright">&copy; 2026 UNLIKELY ANGEL BRAND.</div>
     <p class="ua-accessibility-help">Need help accessing our website? <a href="mailto:info@unlikelyangelbrand.com?subject=Website%20accessibility">Contact us for accessibility assistance.</a></p>
+    <p class="ua-privacy-link"><a href="/privacy.html">Privacy &amp; Cookies</a></p>
   </footer>
 
   <script>
@@ -816,34 +777,6 @@
       const restoreFocus = document.activeElement === visionaryVideoElement;
       document.getElementById('visionary-box').classList.remove('playing');
       if (restoreFocus) visionaryPlayButton.focus();
-    });
-
-    // AMBASSADOR MODAL ACTIONS
-    const legacyModal = document.getElementById('ambassador-modal');
-    let legacyModalReturnFocus;
-    function toggleAmbassadorModal(event) {
-      event.preventDefault();
-      legacyModalReturnFocus = document.activeElement;
-      legacyModal.hidden = false;
-      legacyModal.inert = false;
-      legacyModal.classList.add('active');
-      legacyModal.querySelector('.modal-close').focus();
-    }
-    function closeAmbassadorModal(event, force = false) {
-      if (force || (event && event.target.id === 'ambassador-modal')) {
-        if (event) event.preventDefault();
-        legacyModal.classList.remove('active');
-        legacyModal.inert = true;
-        legacyModal.hidden = true;
-        if (legacyModalReturnFocus && legacyModalReturnFocus.isConnected) legacyModalReturnFocus.focus();
-      }
-    }
-    legacyModal.addEventListener('keydown', event => {
-      if (event.key === 'Escape') return closeAmbassadorModal(event, true);
-      if (event.key !== 'Tab') return;
-      const stops = [...legacyModal.querySelectorAll('button:not([disabled]), input:not([type="hidden"]):not([disabled]), textarea:not([disabled]), a[href]')];
-      if (event.shiftKey && document.activeElement === stops[0]) { event.preventDefault(); stops.at(-1).focus(); }
-      else if (!event.shiftKey && document.activeElement === stops.at(-1)) { event.preventDefault(); stops[0].focus(); }
     });
 
     const startGameBtn = document.getElementById('start-game');
