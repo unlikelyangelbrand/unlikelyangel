@@ -157,6 +157,10 @@
       pointer-events: none;
     }
 
+    /* Describe the silent visual montage to assistive technology without changing the design. */
+    .ua-intro-description { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
     /* Keep the control above the image, inside the visible safe area. */
     #intro-overlay .ua-intro-skip {
       position: absolute;
@@ -340,6 +344,32 @@
     .section { padding: 120px 20px; text-align: center; max-width: 900px; margin: 0 auto; border-top: 1px solid rgba(255,255,255,0.1); position: relative; z-index: 100; }
     .video-container { position: relative; padding-bottom: 56.25%; height: 0; border: 1px solid var(--white); box-shadow: 20px 20px 0px rgba(0,0,0,0.9); margin-top: 40px; }
     .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; filter: contrast(110%); }
+    /* The official local preview preserves the image without connecting to YouTube. */
+    #story .ua-story-preview { display: block; padding: 0; overflow: hidden; }
+    #story .ua-story-poster { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
+    #story .ua-story-preview .ua-video-load {
+      position: absolute; inset: 0; z-index: 1; display: flex; align-items: flex-start;
+      justify-content: flex-start; width: 100%; height: 100%; padding: 10px;
+      border: 0; background: transparent; box-sizing: border-box; touch-action: manipulation;
+    }
+    #story .ua-story-preview .ua-video-load:focus-visible { outline-offset: -4px !important; }
+    #story .ua-story-play-chip {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 12px;
+      box-sizing: border-box; border: 2px solid #f5c400; background: #050505; color: #f5c400;
+      text-align: left; font-size: .9rem; box-shadow: 0 2px 8px rgba(0,0,0,.65);
+    }
+    #story .ua-story-notice {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+      display: flex; flex-wrap: wrap; gap: 2px 14px; justify-content: center; align-items: center;
+      padding: 5px 10px; background: rgba(5,5,5,.9); color: #f5f5f5; font-size: .8rem; line-height: 1.35;
+    }
+    #story .ua-story-notice p { margin: 0; }
+    #story .ua-story-notice a { color: #f5c400; text-decoration: underline; padding-block: 2px; }
+    @media (max-width: 480px) {
+      #story .ua-story-preview .ua-video-load { padding: 6px; }
+      #story .ua-story-play-chip { padding: 6px 9px; }
+      #story .ua-story-notice { padding: 4px 7px; }
+    }
 
     .faq-section { padding: 120px 20px; text-align: center; max-width: 900px; margin: 0 auto; border-top: 1px solid rgba(255,255,255,0.1); position: relative; z-index: 100; }
     .faq-section h2 { letter-spacing: 8px; text-transform: uppercase; margin-bottom: 60px; font-size: 1.8rem; }
@@ -554,7 +584,8 @@
     <a href="#faq">FAQs</a>
   </nav>
 
-  <div class="intro-gif-container" id="intro-overlay" role="dialog" aria-modal="true" aria-label="Website introduction" hidden>
+  <div class="intro-gif-container" id="intro-overlay" role="dialog" aria-modal="true" aria-label="Website introduction" aria-describedby="ua-intro-description" hidden>
+    <p id="ua-intro-description" class="ua-intro-description">A short silent montage shows people wearing Unlikely Angel streetwear, ending with founder Gabby Binion in red sunglasses and a dark hoodie featuring the brand's halo logo.</p>
     <img src="IMG_7665.gif" alt="" class="intro-gif" id="intro-gif-img" aria-hidden="true">
     <button type="button" id="skip-intro" class="ua-intro-skip">Skip intro</button>
   </div>
@@ -699,10 +730,15 @@
   <section id="story" class="section">
     <h2>OUR STORY</h2>
     <div class="video-container" data-ua-video-id="QN9gKIDo7XU" data-ua-video-title="Unlikely Angel Brand: Our Story">
-      <div class="ua-video-placeholder">
-        <button type="button" class="ua-video-load" hidden>Load video</button>
-        <p>YouTube may process your data when loaded.</p>
-        <a href="https://www.youtube.com/watch?v=QN9gKIDo7XU" target="_blank" rel="noopener noreferrer">Watch on YouTube (opens new tab)</a>
+      <div class="ua-video-placeholder ua-story-preview">
+        <img class="ua-story-poster" src="our-story-youtube-thumbnail.jpg" alt="Unlikely Angel Brand team standing together in a street beneath a glowing halo and the brand name" width="1280" height="720" loading="lazy" decoding="async">
+        <button type="button" class="ua-video-load" hidden aria-label="Load Unlikely Angel Brand: Our Story video" aria-describedby="ua-story-privacy-note">
+          <span class="ua-story-play-chip"><span aria-hidden="true">&#9654;</span> Load video</span>
+        </button>
+        <div class="ua-story-notice">
+          <p id="ua-story-privacy-note">YouTube may process your data when loaded.</p>
+          <a href="https://www.youtube.com/watch?v=QN9gKIDo7XU" target="_blank" rel="noopener noreferrer">Watch on YouTube (opens new tab)</a>
+        </div>
       </div>
     </div>
   </section>
