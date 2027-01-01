@@ -1,0 +1,46 @@
+/* Accessibility enhancements: preserve Unlikely Angel's visual identity. */
+html { scroll-padding-top: 76px; }
+[hidden] { display: none !important; }
+.ua-skip-link {
+  position: fixed; top: 8px; left: 8px; z-index: 250000;
+  transform: translateY(-150%); background: #050505; color: #f5f5f5;
+  padding: 12px 18px; border: 2px solid #f5c400; text-decoration: none;
+}
+.ua-skip-link:focus { transform: translateY(0); }
+:where(a, button, input, select, textarea, summary, video, [tabindex]):focus-visible {
+  outline: 3px solid #f5c400 !important; outline-offset: 3px !important;
+}
+nav a:focus-visible { opacity: 1 !important; outline-offset: 2px !important; }
+#main-content:focus { outline: none !important; }
+.copyright { opacity: .8 !important; }
+.article-source { opacity: .85; }
+/* Retain the texture and glow without continuous, unavoidable movement. */
+body::before { animation-iteration-count: 4 !important; animation-fill-mode: forwards; }
+nav a.aau-glow-link { animation-iteration-count: 2 !important; animation-fill-mode: forwards; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; cursor: auto !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  #custom-cursor { display: none !important; }
+  .intro-gif-container { display: none !important; }
+  .hero, .hero-outreach, .hero-ambassador, body { background-attachment: scroll !important; }
+}
+@media (pointer: coarse), (forced-colors: active) {
+  html { cursor: auto !important; }
+  #custom-cursor { display: none !important; }
+}
+body:has(:focus-visible) #custom-cursor { display: none !important; }
+html:has(:focus-visible) { cursor: auto !important; }
+@media (forced-colors: active) {
+  :where(a, button, input, select, textarea, summary, video, [tabindex]):focus-visible { outline-color: Highlight !important; }
+}
+/* Preserve existing founder portrait and game styling while using native controls. */
+#visionary-play { position: absolute; inset: 0; width: 100%; height: 100%; background: transparent; border: 0; padding: 0; cursor: pointer; color: inherit; }
+#visionary-play:focus-visible { outline-offset: -5px !important; }
+#visionary-play .easter-egg-hint { opacity: 1; }
+#visionary-box.playing #visionary-play { display: none; }
+#halo { appearance: none; background: none; border: 0; padding: 0; min-width: 48px; min-height: 48px; font-family: inherit; color: inherit; }
+#halo:focus-visible { outline-offset: -2px !important; }
+.ua-game-instructions { font-size: .95rem; color: #f5f5f5; margin: 0 auto 18px; max-width: 36rem; }
+.ua-intro-skip { position: absolute; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 1; border: 2px solid #f5f5f5; background: #050505; color: #f5f5f5; padding: 12px 18px; font: inherit; cursor: pointer; }
+.ua-accessibility-help { margin-top: 22px; font-size: .85rem; }
+.ua-accessibility-help a { color: #f5f5f5; text-decoration: underline; }
