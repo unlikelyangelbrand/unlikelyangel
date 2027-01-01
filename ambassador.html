@@ -339,13 +339,16 @@
       }
     }
   </style>
+<link rel="stylesheet" href="accessibility.css?v=2027-1">
 </head>
 <body>
+  <a class="ua-skip-link" href="#main-content">Skip to main content</a>
 
-  <div id="custom-cursor"></div>
+
+  <div id="custom-cursor" aria-hidden="true"></div>
   <div class="announcement-bar">Applications Open • 2027 Program Launches January 1, 2027</div>
 
-  <nav>
+  <nav aria-label="Main navigation">
     <a href="index.html">Home</a>
     <a href="https://www.etsy.com/shop/UnlikelyAngelBrand" target="_blank" rel="noopener noreferrer">Shop</a>
     <a href="outreach.html">Outreach</a>
@@ -353,6 +356,7 @@
     <a href="ambassador.html" class="active-link">Ambassador</a>
     <a href="index.html#faq">FAQs</a>
   </nav>
+  <main id="main-content" tabindex="-1">
 
   <header class="hero-ambassador">
     <div class="launch-tag">Applications Open • Program Launch January 1, 2027</div>
@@ -459,6 +463,7 @@
     <div class="placeholder-note" id="apply-placeholder-status" aria-live="polite"></div>
   </section>
 
+  </main>
   <footer>
     <div class="social-links">
       <a href="https://www.instagram.com/unlikelyangelbrand/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
