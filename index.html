@@ -486,13 +486,18 @@
     @media(max-width:768px){.newsletter-section{margin:38px 18px 0;padding:24px 18px}.newsletter-section .newsletter-choices{flex-direction:column;gap:8px}}
 
   </style>
+<link rel="stylesheet" href="accessibility.css?v=2027-1">
+<link rel="stylesheet" href="product-carousel.css?v=2027-1">
+<script src="product-carousel.js?v=2027-1" defer></script>
 </head>
 <body>
+  <a class="ua-skip-link" href="#main-content">Skip to main content</a>
 
-  <div id="custom-cursor"></div>
+
+  <div id="custom-cursor" aria-hidden="true"></div>
   <div class="announcement-bar">Limited Edition • Unlikely Angel Brand • Worldwide</div>
 
-  <nav>
+  <nav aria-label="Main navigation">
     <a href="#">Home</a>
     <a href="https://www.etsy.com/shop/UnlikelyAngelBrand" target="_blank">Shop</a>
     <a href="/outreach" class="aau-glow-link">Outreach</a>
@@ -501,10 +506,12 @@
     <a href="#faq">FAQs</a>
   </nav>
 
-  <div class="intro-gif-container" id="intro-overlay">
-    <img src="IMG_7665.gif" alt="Unlikely Angel Intro" class="intro-gif" id="intro-gif-img">
+  <div class="intro-gif-container" id="intro-overlay" role="dialog" aria-modal="true" aria-label="Website introduction" hidden>
+    <img src="IMG_7665.gif" alt="" class="intro-gif" id="intro-gif-img" aria-hidden="true">
+    <button type="button" id="skip-intro" class="ua-intro-skip">Skip intro</button>
   </div>
 
+  <main id="main-content" tabindex="-1">
   <section class="hero">
     <img src="logo.png" class="hero-logo" alt="Unlikely Angel">
     <h1>Be careful who you overlook...</h1>
@@ -549,56 +556,63 @@
     <div class="image-box outreach-box-fix"><img src="outreach.JPG" alt="Unlikely Angel Outreach"></div>
   </section>
 
-  <div class="section-header">
+  <div class="section-header ua-merch-heading">
     <h2>Support Our Outreach Efforts</h2>
     <p>50% of the proceeds from the Angels Among Us collection go directly toward our outreach efforts across Los Angeles County.</p>
   </div>
 
-  <section id="products" class="products">
-    
-    <!-- ITEM 1: WHITE TEE -->
-    <div class="product">
-      <div>
-        <img src="IMG_1856.png" alt="Angels Among Us Cotton T-Shirt White">
-        <p>Cotton T-Shirt (White)</p>
+  <div class="ua-product-carousel" id="products" data-product-carousel role="region" aria-roledescription="carousel" aria-label="Angels Among Us merchandise">
+      <div class="ua-carousel-controls" hidden>
+        <button type="button" class="ua-carousel-rotation" aria-label="Pause automatic product rotation">Pause</button>
+        <button type="button" class="ua-carousel-prev" aria-label="Previous product"><span aria-hidden="true">&#8249;</span></button>
+        <span class="ua-carousel-status" role="status" aria-live="off" aria-atomic="true"><span class="ua-carousel-counter">1 / 4</span><span class="ua-carousel-sr">: Cotton T-Shirt (White)</span></span>
+        <button type="button" class="ua-carousel-next" aria-label="Next product"><span aria-hidden="true">&#8250;</span></button>
       </div>
-      <a class="btn" href="https://www.etsy.com/listing/4589322803/angels-among-us-cotton-t-shirt-white" target="_blank">Shop on Etsy</a>
-    </div>
-
-    <!-- ITEM 2: GREY HOODIE -->
-    <div class="product">
-      <div>
-        <img src="IMG_1872.png" alt="Angels Among Us Fleece Hoodie Black">
-        <p>Fleece Hoodie</p>
+      <div class="ua-carousel-slides">
+        <article class="ua-carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 4: Cotton T-Shirt (White)" data-product-name="Cotton T-Shirt (White)">
+          <a class="ua-carousel-item" href="https://www.etsy.com/listing/4589322803/angels-among-us-cotton-t-shirt-white" target="_blank" rel="noopener noreferrer" aria-label="Shop Cotton T-Shirt (White) on Etsy (opens in a new tab)">
+            <img src="IMG_1856.png" alt="Angels Among Us Cotton T-Shirt White" loading="lazy" decoding="async" draggable="false">
+            <div class="ua-carousel-copy">
+              <p class="ua-carousel-name">Cotton T-Shirt (White)</p>
+              <span class="ua-carousel-cta">Shop on Etsy</span>
+            </div>
+          </a>
+        </article>
+        <article class="ua-carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 4: Fleece Hoodie" data-product-name="Fleece Hoodie">
+          <a class="ua-carousel-item" href="https://www.etsy.com/listing/4589324225/angels-among-us-fleece-hoodie-black" target="_blank" rel="noopener noreferrer" aria-label="Shop Fleece Hoodie on Etsy (opens in a new tab)">
+            <img src="IMG_1872.png" alt="Angels Among Us Fleece Hoodie Black" loading="lazy" decoding="async" draggable="false">
+            <div class="ua-carousel-copy">
+              <p class="ua-carousel-name">Fleece Hoodie</p>
+              <span class="ua-carousel-cta">Shop on Etsy</span>
+            </div>
+          </a>
+        </article>
+        <article class="ua-carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 4: Embroidered Halo Cap" data-product-name="Embroidered Halo Cap">
+          <a class="ua-carousel-item" href="https://www.etsy.com/listing/4589337424/angels-among-us-cap-embroidered-halo" target="_blank" rel="noopener noreferrer" aria-label="Shop Embroidered Halo Cap on Etsy (opens in a new tab)">
+            <img src="il_1588xN.8677712841_fl2p.jpg.webp" alt="Angels Among Us Cap Embroidered Halo" loading="lazy" decoding="async" draggable="false">
+            <div class="ua-carousel-copy">
+              <p class="ua-carousel-name">Embroidered Halo Cap</p>
+              <span class="ua-carousel-cta">Shop on Etsy</span>
+            </div>
+          </a>
+        </article>
+        <article class="ua-carousel-slide" role="group" aria-roledescription="slide" aria-label="4 of 4: Halo Tote Bag" data-product-name="Halo Tote Bag">
+          <a class="ua-carousel-item" href="https://www.etsy.com/listing/4589332503/angels-among-us-tote-bag-red-halo-stick" target="_blank" rel="noopener noreferrer" aria-label="Shop Halo Tote Bag on Etsy (opens in a new tab)">
+            <img src="IMG_2416.jpeg" alt="Angels Among Us Tote Bag Red" loading="lazy" decoding="async" draggable="false">
+            <div class="ua-carousel-copy">
+              <p class="ua-carousel-name">Halo Tote Bag</p>
+              <span class="ua-carousel-cta">Shop on Etsy</span>
+            </div>
+          </a>
+        </article>
       </div>
-      <a class="btn" href="https://www.etsy.com/listing/4589324225/angels-among-us-fleece-hoodie-black" target="_blank">Shop on Etsy</a>
     </div>
-
-    <!-- ITEM 3: HAT -->
-    <div class="product">
-      <div>
-        <img src="il_1588xN.8677712841_fl2p.jpg.webp" alt="Angels Among Us Cap Embroidered Halo">
-        <p>Embroidered Halo Cap</p>
-      </div>
-      <a class="btn" href="https://www.etsy.com/listing/4589337424/angels-among-us-cap-embroidered-halo" target="_blank">Shop on Etsy</a>
-    </div>
-
-    <!-- ITEM 4: TOTE BAG -->
-    <div class="product">
-      <div>
-        <img src="IMG_2416.jpeg" alt="Angels Among Us Tote Bag Red">
-        <p>Halo Tote Bag</p>
-      </div>
-      <a class="btn" href="https://www.etsy.com/listing/4589332503/angels-among-us-tote-bag-red-halo-stick" target="_blank">Shop on Etsy</a>
-    </div>
-
-  </section>
 
   <section id="visionary" class="founder-section">
-    <div class="image-box" id="visionary-box" onclick="playEasterEgg()">
+    <div class="image-box" id="visionary-box">
       <img src="visionary.jpg" id="visionary-img" alt="Gabby Binion">
-      <video id="visionary-video" playsinline controls src="ua promo.mp4"></video>
-      <div class="easter-egg-hint">click here</div>
+      <button type="button" id="visionary-play" aria-label="Play Gabby Binion's Unlikely Angel promo video"><span class="easter-egg-hint" aria-hidden="true">click here</span></button>
+      <video id="visionary-video" playsinline controls src="ua promo.mp4" aria-label="Unlikely Angel Brand promo video"></video>
     </div>
     <div class="text-box">
       <h2><a href="https://linktr.ee/deeintanet" target="_blank" class="visionary-link">Gabby Binion</a></h2>
@@ -637,15 +651,16 @@
   <section id="story" class="section">
     <h2>OUR STORY</h2>
     <div class="video-container">
-      <iframe src="https://www.youtube.com/embed/QN9gKIDo7XU" frameborder="0" allowfullscreen></iframe>
+      <iframe src="https://www.youtube.com/embed/QN9gKIDo7XU" title="Unlikely Angel Brand: Our Story" frameborder="0" allowfullscreen></iframe>
     </div>
   </section>
 
   <section id="game-area">
     <h2 id="game-status">THE HALO TEST</h2>
-    <p id="score-display">Halos Caught: 0</p>
-    <button id="start-game" class="btn">Start Game</button>
-    <div id="game-container"><div id="halo">😇</div></div>
+    <p id="score-display" role="status" aria-live="polite" aria-atomic="true">Halos Caught: 0</p>
+    <p class="ua-game-instructions" id="game-instructions">Catch 25 halos with your mouse or touch, or use Enter or Space on the Catch Halo button. No time limit.</p>
+    <button id="start-game" type="button" class="btn" aria-describedby="game-instructions">Start Game</button>
+    <div id="game-container"><button type="button" id="halo" aria-label="Catch halo"><span aria-hidden="true">😇</span></button></div>
     <div id="win-message" style="display:none; margin-top: 30px;">
         <h3 style="color: gold; letter-spacing: 4px;">YOU ARE AN ANGEL</h3>
         <p>25 Halos caught. Your 10% discount is applied.</p>
@@ -694,10 +709,10 @@
     </div>
   </section>
 
-  <div class="modal-overlay" id="ambassador-modal" onclick="closeAmbassadorModal(event)">
+  <div class="modal-overlay" id="ambassador-modal" role="dialog" aria-modal="true" aria-labelledby="legacy-modal-title" hidden inert onclick="closeAmbassadorModal(event)">
     <div class="modal-frame">
-      <button class="modal-close" onclick="closeAmbassadorModal(event, true)">[ X ]</button>
-      <h3 style="padding-right: 40px;">Join the Movement</h3>
+      <button type="button" class="modal-close" aria-label="Close ambassador application" onclick="closeAmbassadorModal(event, true)">[ X ]</button>
+      <h3 id="legacy-modal-title" style="padding-right: 40px;">Join the Movement</h3>
       <p>Ambassador Application — Value isn't defined by numbers.</p>
       
       <form action="https://formsubmit.co/info@unlikelyangelbrand.com" method="POST" target="_blank">
@@ -762,6 +777,7 @@
     <script src="newsletter.js?v=2027-1" defer></script>
   </section>
 
+  </main>
   <footer>
     <div class="social-links">
       <a href="https://www.instagram.com/unlikelyangelbrand/" target="_blank">INSTAGRAM</a>
@@ -770,6 +786,7 @@
       <a href="#email-updates">EMAIL UPDATES</a>
     </div>
     <div class="copyright">&copy; 2026 UNLIKELY ANGEL BRAND.</div>
+    <p class="ua-accessibility-help">Need help accessing our website? <a href="mailto:info@unlikelyangelbrand.com?subject=Website%20accessibility">Contact us for accessibility assistance.</a></p>
   </footer>
 
   <script>
@@ -785,38 +802,48 @@
       link.addEventListener('mouseleave', () => cursor.style.transform = 'translate(-50%, -50%) scale(1)');
     });
 
-    function playEasterEgg() {
-      const box = document.getElementById('visionary-box');
-      const video = document.getElementById('visionary-video');
-
-      if (!box.classList.contains('playing')) {
-        box.classList.add('playing');
-        video.muted = false;
-
-        video.play().catch(error => {
-          console.log("Playback context note:", error);
-        });
-      }
-    }
-
+    const visionaryPlayButton = document.getElementById('visionary-play');
     const visionaryVideoElement = document.getElementById('visionary-video');
-    visionaryVideoElement.addEventListener('ended', () => {
+    visionaryPlayButton.addEventListener('click', () => {
       const box = document.getElementById('visionary-box');
-      box.classList.remove('playing');
+      box.classList.add('playing');
+      visionaryVideoElement.muted = false;
+      visionaryVideoElement.focus();
+      visionaryVideoElement.play().catch(error => console.log("Playback context note:", error));
+    });
+    visionaryVideoElement.addEventListener('ended', () => {
+      const restoreFocus = document.activeElement === visionaryVideoElement;
+      document.getElementById('visionary-box').classList.remove('playing');
+      if (restoreFocus) visionaryPlayButton.focus();
     });
 
     // AMBASSADOR MODAL ACTIONS
+    const legacyModal = document.getElementById('ambassador-modal');
+    let legacyModalReturnFocus;
     function toggleAmbassadorModal(event) {
       event.preventDefault();
-      document.getElementById('ambassador-modal').classList.add('active');
+      legacyModalReturnFocus = document.activeElement;
+      legacyModal.hidden = false;
+      legacyModal.inert = false;
+      legacyModal.classList.add('active');
+      legacyModal.querySelector('.modal-close').focus();
     }
-
     function closeAmbassadorModal(event, force = false) {
-      if (force || event.target.id === 'ambassador-modal') {
-        if(event) event.preventDefault();
-        document.getElementById('ambassador-modal').classList.remove('active');
+      if (force || (event && event.target.id === 'ambassador-modal')) {
+        if (event) event.preventDefault();
+        legacyModal.classList.remove('active');
+        legacyModal.inert = true;
+        legacyModal.hidden = true;
+        if (legacyModalReturnFocus && legacyModalReturnFocus.isConnected) legacyModalReturnFocus.focus();
       }
     }
+    legacyModal.addEventListener('keydown', event => {
+      if (event.key === 'Escape') return closeAmbassadorModal(event, true);
+      if (event.key !== 'Tab') return;
+      const stops = [...legacyModal.querySelectorAll('button:not([disabled]), input:not([type="hidden"]):not([disabled]), textarea:not([disabled]), a[href]')];
+      if (event.shiftKey && document.activeElement === stops[0]) { event.preventDefault(); stops.at(-1).focus(); }
+      else if (!event.shiftKey && document.activeElement === stops.at(-1)) { event.preventDefault(); stops[0].focus(); }
+    });
 
     const startGameBtn = document.getElementById('start-game');
     const gameContainer = document.getElementById('game-container');
@@ -834,8 +861,8 @@
 
     function moveHalo() {
         if (!gameActive) return;
-        const x = Math.random() * (gameContainer.offsetWidth - 50);
-        const y = Math.random() * (gameContainer.offsetHeight - 50);
+        const x = 4 + Math.random() * Math.max(0, gameContainer.clientWidth - halo.offsetWidth - 8);
+        const y = 4 + Math.random() * Math.max(0, gameContainer.clientHeight - halo.offsetHeight - 8);
         halo.style.left = x + 'px';
         halo.style.top = y + 'px';
     }
@@ -854,13 +881,13 @@
             halo.style.display = 'none';
             winMessage.style.display = 'block';
             gameStatus.innerText = 'HALO TEST COMPLETED';
+            winMessage.querySelector('a').focus();
         } else {
             moveHalo();
         }
     };
 
-    halo.addEventListener('touchstart', handleHit, { passive: false });
-    halo.addEventListener('mousedown', handleHit);
+    halo.addEventListener('click', handleHit);
 
     startGameBtn.addEventListener('click', () => {
         score = 0;
@@ -870,39 +897,52 @@
         gameContainer.style.display = 'block';
         gameActive = true;
         moveHalo();
+        halo.focus();
     });
 
     // PLAY-ONCE INTRO OVERLAY
-    const INTRO_DURATION_MS = 6000; // Set to match your GIF's duration in milliseconds
+    const INTRO_DURATION_MS = 6000;
     const introOverlay = document.getElementById('intro-overlay');
-    const introGifImg = document.getElementById('intro-gif-img');
-
-    function dismissIntro() {
-      if (!introOverlay || introOverlay.classList.contains('fade-out')) return;
-      introOverlay.classList.add('fade-out');
+    const skipIntroButton = document.getElementById('skip-intro');
+    let introTimer;
+    let fadingIntro = false;
+    const introBackground = [...document.body.children].filter(el => el !== introOverlay && el.tagName !== 'SCRIPT');
+    const setIntroBackgroundInert = value => introBackground.forEach(el => { el.inert = value; });
+    function finishIntro() {
+      if (!introOverlay || !introOverlay.isConnected) return;
+      const focusWasInside = introOverlay.contains(document.activeElement);
+      introOverlay.remove();
+      setIntroBackgroundInert(false);
       document.body.style.overflow = '';
-      setTimeout(() => {
-        introOverlay.remove();
-      }, 1250);
+      if (focusWasInside) document.getElementById('main-content').focus({preventScroll:true});
     }
-
-    function startIntroTimer() {
-      setTimeout(dismissIntro, INTRO_DURATION_MS);
+    function dismissIntro(immediate = false) {
+      clearTimeout(introTimer);
+      if (!introOverlay || !introOverlay.isConnected) return;
+      if (immediate) return finishIntro();
+      if (fadingIntro) return;
+      fadingIntro = true;
+      introOverlay.classList.add('fade-out');
+      setTimeout(finishIntro, 1250);
     }
-
-    if (introOverlay) {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        introOverlay.remove();
-      } else {
-        document.body.style.overflow = 'hidden';
-        if (introGifImg) {
-          introGifImg.addEventListener('load', startIntroTimer, { once: true });
-          const baseSrc = introGifImg.getAttribute('src').split('?')[0];
-          introGifImg.src = baseSrc + '?t=' + Date.now();
-        } else {
-          startIntroTimer();
-        }
-      }
+    if (introOverlay && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      introOverlay.hidden = false;
+      setIntroBackgroundInert(true);
+      document.body.style.overflow = 'hidden';
+      skipIntroButton.addEventListener('click', () => dismissIntro(true));
+      skipIntroButton.focus({preventScroll:true});
+      document.addEventListener('keydown', event => {
+        if (!introOverlay.isConnected) return;
+        if (event.key === 'Escape') { event.preventDefault(); dismissIntro(true); }
+        else if (event.key === 'Tab') { event.preventDefault(); skipIntroButton.focus(); }
+      });
+      const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+      motionPreference.addEventListener('change', event => { if (event.matches) dismissIntro(true); });
+      const introGifImg = document.getElementById('intro-gif-img');
+      if (introGifImg) introGifImg.src = introGifImg.getAttribute('src').split('?')[0] + '?t=' + Date.now();
+      introTimer = setTimeout(() => dismissIntro(), INTRO_DURATION_MS);
+    } else if (introOverlay) {
+      introOverlay.remove();
     }
   </script>
 </body>
