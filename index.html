@@ -148,7 +148,7 @@
       align-items: center;
       z-index: 150000;
       opacity: 1;
-      transition: opacity .3s ease;
+      transition: opacity 1s ease-in-out;
       overflow: hidden;
     }
 
@@ -880,7 +880,7 @@
     });
 
     // PLAY-ONCE INTRO OVERLAY
-    const INTRO_DURATION_MS = 8400; // After the face/hoodie reveal and before the separate logo card.
+    const INTRO_DURATION_MS = 8100; // Fade after the face reveal and finish before the separate logo card.
     const introOverlay = document.getElementById('intro-overlay');
     const skipIntroButton = document.getElementById('skip-intro');
     let introTimer;
@@ -904,7 +904,7 @@
       if (fadingIntro) return;
       fadingIntro = true;
       introOverlay.classList.add('fade-out');
-      setTimeout(finishIntro, 350);
+      setTimeout(finishIntro, 1050);
     }
     if (introOverlay && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       introOverlay.hidden = false;
